@@ -1,0 +1,759 @@
+﻿@page "/datphong"
+@using System
+@using System.Linq
+
+<div class="booking-container">
+    <div class="search-sidebar">
+        <div class="booking-modes">
+            <button class="@(cheDoDat == "gio" ? "active" : "")" @onclick='() => DoiCheDo("gio")'>⏰ Theo giờ</button>
+            <button class="@(cheDoDat == "ngay" ? "active" : "")" @onclick='() => DoiCheDo("ngay")'>📅 Theo ngày</button>
+            <button class="@(cheDoDat == "dem" ? "active" : "")" @onclick='() => DoiCheDo("dem")'>🌙 Qua đêm</button>
+        </div>
+
+        <div class="filter-form">
+            @if (cheDoDat == "gio")
+            {
+                <div class="form-group">
+                    <label>Ngày thuê phòng</label>
+                    <input type="date" value="@ngayThueGio.ToString("yyyy-MM-dd")" min="@ngayHienTai.ToString("yyyy-MM-dd")" @onchange="CapNhatNgayThueGio" />
+                </div>
+                <div class="form-group">
+                    <label>Giờ bắt đầu</label>
+                    <input type="time" value="@gioBatDauS" @onchange="CapNhatGioBatDau" />
+                </div>
+                <div class="form-group">
+                    <label>Số giờ muốn thuê</label>
+                    <select @value="soGioThue" @onchange="CapNhatSoGioThue">
+                        @for (int i = 1; i <= 12; i++)
+                        {
+                            <option value="@i">@i giờ</option>
+                        }
+                    </select>
+                </div>
+                <div class="time-summary">
+                    Trả phòng lúc: <b>@TinhThoiGianKetThucGio().ToString("HH:mm - dd/MM/yyyy")</b>
+                </div>
+            }
+            else if (cheDoDat == "ngay")
+            {
+                <div class="form-group">
+                    <label>Ngày nhận phòng (Mặc định 14:00)</label>
+                    <input type="date" value="@ngayNhanNgay.ToString("yyyy-MM-dd")" min="@ngayHienTai.ToString("yyyy-MM-dd")" @onchange="CapNhatNgayNhanNgay" />
+                </div>
+                <div class="form-group">
+                    <label>Ngày trả phòng (Mặc định 12:00)</label>
+                    <input type="date" value="@ngayTraNgay.ToString("yyyy-MM-dd")" min="@ngayNhanNgay.ToString("yyyy-MM-dd")" @onchange="CapNhatNgayTraNgay" />
+                </div>
+                <div class="time-summary">
+                    Thời gian ở: <b>@TinhSoNgayO() ngày</b>
+                </div>
+            }
+            else if (cheDoDat == "dem")
+            {
+                <div class="form-group">
+                    <label>Ngày nhận phòng qua đêm</label>
+                    <input type="date" value="@ngayNhanDem.ToString("yyyy-MM-dd")" min="@ngayHienTai.ToString("yyyy-MM-dd")" @onchange="CapNhatNgayNhanDem" />
+                </div>
+                <div class="form-group">
+                    <label>Giờ nhận phòng (Từ 20:00 trở đi)</label>
+                    <input type="time" value="@gioNhanDemS" @onchange="CapNhatGioNhanDem" />
+                </div>
+                <div class="time-summary text-danger">
+                    Trả phòng bắt buộc: <b>09:00 sáng ngày hôm sau</b>
+                </div>
+            }
+
+            <div class="guest-counter">
+                <div class="counter-row">
+                    <span>Người lớn</span>
+                    <div class="counter-controls">
+                        <button type="button" @onclick="GiamNguoiLon">-</button>
+                        <input type="number" value="@soNguoiLon" readonly />
+                        <button type="button" @onclick="TangNguoiLon">+</button>
+                    </div>
+                </div>
+                <div class="counter-row">
+                    <span>Trẻ em</span>
+                    <div class="counter-controls">
+                        <button type="button" @onclick="GiamTreEm">-</button>
+                        <input type="number" value="@soTreEm" readonly />
+                        <button type="button" @onclick="TangTreEm">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-search-room" @onclick="TimPhong">🔍 Tìm phòng</button>
+        </div>
+    </div>
+
+    <div class="rooms-panel">
+        <div class="panel-header">
+            <h3>Danh sách loại phòng</h3>
+            <button class="btn-add-room" @onclick="MoModalThem">+ Thêm loại phòng mới</button>
+        </div>
+
+        <div class="rooms-list">
+            @foreach (var lp in danhSachLoaiPhong)
+            {
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="@lp.HinhAnh" alt="@lp.TenLoaiPhong" />
+                    </div>
+                    <div class="room-details">
+                        <h4>@lp.TenLoaiPhong</h4>
+                        <p class="room-capacity">👥 Tối đa: @lp.SucChuaNguoiLon người lớn, @lp.SucChuaTreEm trẻ em</p>
+                        <p class="room-desc">@lp.MoTa</p>
+                        <div class="room-actions">
+                            <button class="btn-action-edit" @onclick="() => MoModalSua(lp)">✏ Sửa</button>
+                            <button class="btn-action-delete" @onclick="() => XoaLoaiPhong(lp.Id)">🗑 Xóa</button>
+                        </div>
+                    </div>
+                    <div class="room-pricing">
+                        <div class="price">@lp.GiaTien.ToString("N0") ₫</div>
+                        <div class="status">Còn @lp.SoPhongTrong phòng trống</div>
+                        <button class="btn-select-room">Chọn</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (hienModal)
+{
+    <div class="custom-modal-backdrop">
+        <div class="custom-modal-box">
+            <h4>@(isEditMode ? "Cập nhật loại phòng" : "Thêm loại phòng mới")</h4>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Tên loại phòng</label>
+                    <input type="text" @bind="editingRoom.TenLoaiPhong" placeholder="VD: Phòng 01 giường đơn" />
+                </div>
+                <div class="form-group">
+                    <label>Giá tiền (VNĐ)</label>
+                    <input type="number" @bind="editingRoom.GiaTien" />
+                </div>
+                <div class="form-group">
+                    <label>Số phòng trống</label>
+                    <input type="number" @bind="editingRoom.SoPhongTrong" />
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Người lớn tối đa</label>
+                        <input type="number" @bind="editingRoom.SucChuaNguoiLon" />
+                    </div>
+                    <div class="form-group">
+                        <label>Trẻ em tối đa</label>
+                        <input type="number" @bind="editingRoom.SucChuaTreEm" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Đường dẫn ảnh (URL)</label>
+                    <input type="text" @bind="editingRoom.HinhAnh" />
+                </div>
+                <div class="form-group">
+                    <label>Mô tả phòng</label>
+                    <textarea @bind="editingRoom.MoTa" rows="2"></textarea>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <p class="modal-error">⚠️ @errorMessage</p>
+            }
+            <div class="modal-foot-buttons">
+                <button class="btn-cancel" @onclick="DongModal">Hủy</button>
+                <button class="btn-save" @onclick="LuuLoaiPhong">Lưu lại</button>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .booking-container {
+        display: flex;
+        gap: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 10px;
+    }
+
+    .search-sidebar {
+        width: 320px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        height: fit-content;
+    }
+
+    .booking-modes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        background: #e2e8f0;
+        padding: 4px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+        .booking-modes button {
+            border: none;
+            background: transparent;
+            padding: 8px 2px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .booking-modes button.active {
+                background: #3b82f6;
+                color: white;
+            }
+
+    .filter-form .form-group {
+        margin-bottom: 12px;
+    }
+
+    .filter-form label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #334155;
+    }
+
+    .filter-form input, .filter-form select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .time-summary {
+        background: #eff6ff;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #1e40af;
+        margin-bottom: 15px;
+        border-left: 4px solid #3b82f6;
+    }
+
+    .text-danger {
+        color: #991b1b !important;
+        background: #fef2f2;
+        border-left-color: #ef4444;
+    }
+
+    .guest-counter {
+        border-top: 1px dashed #cbd5e1;
+        padding-top: 12px;
+        margin-bottom: 15px;
+    }
+
+    .counter-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .counter-row span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+    .counter-controls {
+        display: flex;
+        align-items: center;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: white;
+        overflow: hidden;
+    }
+
+        .counter-controls button {
+            border: none;
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+            .counter-controls button:hover {
+                background: #e2e8f0;
+            }
+
+        .counter-controls input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            padding: 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+    .btn-search-room {
+        width: 100%;
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+        .btn-search-room:hover {
+            background: #1d4ed8;
+        }
+
+    .rooms-panel {
+        flex: 1;
+    }
+
+    .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+        .panel-header h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #1e293b;
+        }
+
+    .btn-add-room {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .btn-add-room:hover {
+            background: #059669;
+        }
+
+    .rooms-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .room-card {
+        display: flex;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .room-img-container {
+        width: 200px;
+        min-width: 200px;
+        height: 140px;
+        background: #f1f5f9;
+    }
+
+        .room-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .room-details {
+        flex: 1;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .room-details h4 {
+            margin: 0 0 5px 0;
+            font-size: 17px;
+            color: #1e293b;
+        }
+
+    .room-capacity {
+        margin: 0 0 5px 0;
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .room-desc {
+        margin: 0;
+        font-size: 13px;
+        color: #94a3b8;
+    }
+
+    .room-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+        .room-actions button {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            cursor: pointer;
+        }
+
+        .room-actions .btn-action-edit:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+
+        .room-actions .btn-action-delete:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+
+    .room-pricing {
+        width: 160px;
+        padding: 15px;
+        border-left: 1px dashed #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #fcfdfe;
+    }
+
+        .room-pricing .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .room-pricing .status {
+            font-size: 12px;
+            color: #ef4444;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+    .btn-select-room {
+        background: white;
+        border: 1px solid #3b82f6;
+        color: #3b82f6;
+        padding: 6px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 80%;
+    }
+
+        .btn-select-room:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+    .custom-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .custom-modal-box {
+        background: white;
+        border-radius: 12px;
+        width: 460px;
+        padding: 20px;
+        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    }
+
+        .custom-modal-box h4 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+    .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+        .modal-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .modal-form input, .modal-form textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .modal-error {
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 10px 0 0 0;
+    }
+
+    .modal-foot-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 15px;
+    }
+
+        .modal-foot-buttons button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+    .btn-cancel {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .btn-save {
+        background: #2563eb;
+        color: white;
+    }
+</style>
+
+@code {
+    public class LoaiPhongModel
+    {
+        public int Id { get; set; }
+        public string TenLoaiPhong { get; set; } = "";
+        public int GiaTien { get; set; }
+        public int SoPhongTrong { get; set; }
+        public int SucChuaNguoiLon { get; set; } = 2;
+        public int SucChuaTreEm { get; set; } = 1;
+        public string HinhAnh { get; set; } = "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=500";
+        public string MoTa { get; set; } = "Chưa có mô tả chi tiết cho loại phòng này.";
+    }
+
+    private List<LoaiPhongModel> danhSachLoaiPhong = new()
+    {
+        new LoaiPhongModel { Id = 1, TenLoaiPhong = "Phòng 01 giường đơn", GiaTien = 600000, SoPhongTrong = 2, SucChuaNguoiLon = 1, SucChuaTreEm = 1, MoTa = "Phòng đơn chuẩn thoáng mát, trang bị đầy đủ tiện nghi.", HinhAnh = "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500" },
+        new LoaiPhongModel { Id = 2, TenLoaiPhong = "Phòng 01 giường đôi cho 2 người", GiaTien = 720000, SoPhongTrong = 1, SucChuaNguoiLon = 2, SucChuaTreEm = 1, MoTa = "Phòng giường đôi rộng rãi, thiết kế ấm cúng, hướng phố.", HinhAnh = "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=500" }
+    };
+
+    private DateTime ngayHienTai = new DateTime(2026, 5, 17, 15, 51, 0);
+
+    private string cheDoDat = "ngay";
+    private int soNguoiLon = 1;
+    private int soTreEm = 0;
+    private int soGioThue = 1;
+
+    private DateTime ngayThueGio;
+    private string gioBatDauS = "15:51";
+
+    private DateTime ngayNhanNgay;
+    private DateTime ngayTraNgay;
+
+    private DateTime ngayNhanDem;
+    private string gioNhanDemS = "20:00";
+
+    private bool hienModal = false;
+    private bool isEditMode = false;
+    private LoaiPhongModel editingRoom = new();
+    private string errorMessage = "";
+
+    protected override void OnInitialized()
+    {
+        ngayThueGio = ngayHienTai.Date;
+        gioBatDauS = ngayHienTai.ToString("HH:mm");
+
+        ngayNhanNgay = ngayHienTai.Date;
+        ngayTraNgay = ngayHienTai.Date.AddDays(1);
+
+        ngayNhanDem = ngayHienTai.Date;
+    }
+
+    private void DoiCheDo(string cheDo) => cheDoDat = cheDo;
+    private void TangNguoiLon() => soNguoiLon++;
+    private void GiamNguoiLon() { if (soNguoiLon > 1) soNguoiLon--; }
+    private void TangTreEm() => soTreEm++;
+    private void GiamTreEm() { if (soTreEm > 0) soTreEm--; }
+
+    private void CapNhatNgayThueGio(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var dt))
+        {
+            ngayThueGio = dt.Date < ngayHienTai.Date ? ngayHienTai.Date : dt.Date;
+        }
+    }
+
+    private void CapNhatGioBatDau(ChangeEventArgs e)
+    {
+        gioBatDauS = e.Value?.ToString() ?? "00:00";
+    }
+
+    private void CapNhatSoGioThue(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var val))
+        {
+            soGioThue = val;
+        }
+    }
+
+    private void CapNhatNgayNhanNgay(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var dt))
+        {
+            ngayNhanNgay = dt.Date < ngayHienTai.Date ? ngayHienTai.Date : dt.Date;
+            if (ngayTraNgay <= ngayNhanNgay) ngayTraNgay = ngayNhanNgay.AddDays(1);
+        }
+    }
+
+    private void CapNhatNgayTraNgay(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var dt))
+        {
+            ngayTraNgay = dt.Date <= ngayNhanNgay.Date ? ngayNhanNgay.AddDays(1) : dt.Date;
+        }
+    }
+
+    private void CapNhatNgayNhanDem(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var dt))
+        {
+            ngayNhanDem = dt.Date < ngayHienTai.Date ? ngayHienTai.Date : dt.Date;
+        }
+    }
+
+    private void CapNhatGioNhanDem(ChangeEventArgs e)
+    {
+        gioNhanDemS = e.Value?.ToString() ?? "20:00";
+    }
+
+    private int TinhSoNgayO()
+    {
+        int days = (ngayTraNgay.Date - ngayNhanNgay.Date).Days;
+        return days <= 0 ? 1 : days;
+    }
+
+    private DateTime TinhThoiGianKetThucGio()
+    {
+        if (TimeSpan.TryParse(gioBatDauS, out var ts))
+        {
+            return ngayThueGio.Date.Add(ts).AddHours(soGioThue);
+        }
+        return ngayThueGio.Date.AddHours(soGioThue);
+    }
+
+    private void TimPhong()
+    {
+        // Logic tìm phòng
+    }
+
+    private void MoModalThem()
+    {
+        isEditMode = false;
+        errorMessage = "";
+        editingRoom = new LoaiPhongModel();
+        hienModal = true;
+    }
+
+    private void MoModalSua(LoaiPhongModel lp)
+    {
+        isEditMode = true;
+        errorMessage = "";
+        editingRoom = new LoaiPhongModel
+        {
+            Id = lp.Id,
+            TenLoaiPhong = lp.TenLoaiPhong,
+            GiaTien = lp.GiaTien,
+            SoPhongTrong = lp.SoPhongTrong,
+            SucChuaNguoiLon = lp.SucChuaNguoiLon,
+            SucChuaTreEm = lp.SucChuaTreEm,
+            HinhAnh = lp.HinhAnh,
+            MoTa = lp.MoTa
+        };
+        hienModal = true;
+    }
+
+    private void DongModal() => hienModal = false;
+
+    private void LuuLoaiPhong()
+    {
+        if (string.IsNullOrWhiteSpace(editingRoom.TenLoaiPhong))
+        {
+            errorMessage = "Tên loại phòng không được để trống!";
+            return;
+        }
+        if (editingRoom.GiaTien <= 0)
+        {
+            errorMessage = "Giá tiền phải lớn hơn 0 VNĐ!";
+            return;
+        }
+
+        if (isEditMode)
+        {
+            var target = danhSachLoaiPhong.FirstOrDefault(p => p.Id == editingRoom.Id);
+            if (target != null)
+            {
+                target.TenLoaiPhong = editingRoom.TenLoaiPhong;
+                target.GiaTien = editingRoom.GiaTien;
+                target.SoPhongTrong = editingRoom.SoPhongTrong;
+                target.SucChuaNguoiLon = editingRoom.SucChuaNguoiLon;
+                target.SucChuaTreEm = editingRoom.SucChuaTreEm;
+                target.HinhAnh = editingRoom.HinhAnh;
+                target.MoTa = editingRoom.MoTa;
+            }
+        }
+        else
+        {
+            editingRoom.Id = danhSachLoaiPhong.Any() ? danhSachLoaiPhong.Max(p => p.Id) + 1 : 1;
+            danhSachLoaiPhong.Add(editingRoom);
+        }
+
+        hienModal = false;
+    }
+
+    private void XoaLoaiPhong(int id)
+    {
+        var target = danhSachLoaiPhong.FirstOrDefault(p => p.Id == id);
+        if (target != null) danhSachLoaiPhong.Remove(target);
+    }
+}

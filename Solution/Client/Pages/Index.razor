@@ -1,102 +1,165 @@
 ﻿@page "/"
 @using System.Text.RegularExpressions
 
-<style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f4f7fb;
+<div class="page-title">
+    <div>
+        <h1>Thông tin khách hàng</h1>
+        <p>Quản lý thông tin khách hàng trong hệ thống</p>
+    </div>
+
+    <div class="breadcrumb">
+        Trang chủ / Thông tin khách hàng
+    </div>
+</div>
+
+<div class="card">
+    <h2>Tìm kiếm khách hàng</h2>
+
+    <div class="form-grid">
+        <div>
+            <label>Mã khách hàng</label>
+            <input @bind="searchMaKH" placeholder="VD: KH0001" />
+        </div>
+
+        <div>
+            <label>Tên khách hàng</label>
+            <input @bind="searchTenKH" placeholder="Nhập tên khách hàng" />
+        </div>
+
+        <div>
+            <label>Số điện thoại</label>
+            <input @bind="searchSDT" placeholder="Nhập số điện thoại" />
+        </div>
+
+        <button class="btn-blue" @onclick="TimKiem">🔍 Tìm kiếm</button>
+        <button class="btn-gray" @onclick="LamMoiTimKiem">↻ Làm mới</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>@(dangSua ? "Sửa khách hàng" : "Thêm khách hàng")</h2>
+
+    <div class="form-grid">
+        <div>
+            <label>Mã khách hàng</label>
+            <input @bind="formKhachHang.MaKH" readonly />
+        </div>
+
+        <div>
+            <label>Họ và tên</label>
+            <input @bind="formKhachHang.TenKH" placeholder="VD: Nguyễn Văn An" />
+        </div>
+
+        <div>
+            <label>Địa chỉ</label>
+            <input @bind="formKhachHang.DiaChi" list="goiYDiaChi" placeholder="Nhập địa chỉ" />
+
+            <datalist id="goiYDiaChi">
+                @foreach (var dc in danhSachDiaChi)
+                {
+                    <option value="@dc"></option>
+                }
+            </datalist>
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input @bind="formKhachHang.Email" placeholder="VD: abc@gmail.com" />
+        </div>
+
+        <div>
+            <label>Số điện thoại</label>
+            <input @bind="formKhachHang.SDT" placeholder="VD: 0901234567 hoặc +84 901234567" />
+        </div>
+
+        <div>
+            <label>Quốc tịch</label>
+            <select @bind="formKhachHang.QuocTich">
+                <option>Việt Nam</option>
+                <option>Nước ngoài</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Loại giấy tờ</label>
+            <select @bind="formKhachHang.LoaiGiayTo">
+                <option>CCCD</option>
+                <option>CMND</option>
+                <option>Hộ chiếu</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Số giấy tờ</label>
+            <input @bind="formKhachHang.SoGiayTo" placeholder="Nhập CCCD/CMND/Hộ chiếu" />
+        </div>
+
+        <button class="btn-green" @onclick="LuuKhachHang">
+            @(dangSua ? "Cập nhật" : "+ Thêm khách hàng")
+        </button>
+
+        <button class="btn-gray" @onclick="HuyForm">Hủy</button>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(thongBaoLoi))
+    {
+        <div class="message-error">@thongBaoLoi</div>
     }
 
-    .layout {
-        display: flex;
-        min-height: 100vh;
+    @if (!string.IsNullOrWhiteSpace(thongBaoThanhCong))
+    {
+        <div class="message-success">@thongBaoThanhCong</div>
     }
+</div>
 
-    .sidebar {
-        width: 250px;
-        background: linear-gradient(180deg, #062238, #0b3558);
-        color: white;
-    }
+<div class="card">
+    <h2>Danh sách khách hàng</h2>
 
-    .logo {
-        background: #0d6efd;
-        padding: 20px;
-        font-size: 26px;
-        font-weight: bold;
-        text-align: center;
-    }
+    <table>
+        <thead>
+            <tr>
+                <th>Mã KH</th>
+                <th>Họ và tên</th>
+                <th>Địa chỉ</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Quốc tịch</th>
+                <th>Loại giấy tờ</th>
+                <th>Số giấy tờ</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
 
-    .user-box {
-        padding: 20px;
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        background: rgba(255,255,255,0.05);
-    }
-
-    .avatar {
-        width: 55px;
-        height: 55px;
-        border-radius: 50%;
-        background: white;
-        color: #0d6efd;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 28px;
-    }
-
-    .user-box h4 {
-        margin: 0;
-    }
-
-    .user-box p {
-        margin: 5px 0 0;
-        color: #4ade80;
-    }
-
-    .menu-title {
-        padding: 15px 20px;
-        color: #9ca3af;
-    }
-
-    .menu {
-        list-style: none;
-        margin: 0;
-        padding: 0 10px;
-    }
-
-        .menu li {
-            padding: 14px 18px;
-            margin-bottom: 10px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-            .menu li.active,
-            .menu li:hover {
-                background: #0d6efd;
+        <tbody>
+            @foreach (var kh in ketQuaTimKiem)
+            {
+                <tr>
+                    <td>@kh.MaKH</td>
+                    <td>@kh.TenKH</td>
+                    <td>@kh.DiaChi</td>
+                    <td>@kh.Email</td>
+                    <td>@kh.SDT</td>
+                    <td>@kh.QuocTich</td>
+                    <td>@kh.LoaiGiayTo</td>
+                    <td>@kh.SoGiayTo</td>
+                    <td>
+                        <button class="btn-blue" @onclick="() => SuaKhachHang(kh)">✏</button>
+                        <button class="btn-red" @onclick="() => XoaKhachHang(kh.MaKH)">🗑</button>
+                    </td>
+                </tr>
             }
+        </tbody>
+    </table>
 
-    .main {
-        flex: 1;
-    }
+    <p>Hiển thị @ketQuaTimKiem.Count khách hàng</p>
+</div>
 
-    .topbar {
-        height: 60px;
-        background: linear-gradient(90deg, #0d6efd, #0056b3);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        color: white;
-        padding: 0 25px;
-    }
+<footer>
+    © 2024 Quản Lý Khách Sạn. All rights reserved.
+</footer>
 
-    .content {
-        padding: 30px;
-    }
-
+<style>
+    /* CHỈ GIỮ LẠI CSS CỦA NỘI DUNG RUỘT TRANG */
     .page-title {
         display: flex;
         justify-content: space-between;
@@ -142,6 +205,7 @@
         padding: 12px;
         border-radius: 6px;
         border: 1px solid #ccc;
+        box-sizing: border-box;
     }
 
     button {
@@ -205,196 +269,6 @@
     }
 </style>
 
-<div class="layout">
-
-    <div class="sidebar">
-        <div class="logo">QUẢN LÝ KHÁCH SẠN</div>
-
-        <div class="user-box">
-            <div class="avatar">👤</div>
-            <div>
-                <h4>admin</h4>
-                <p>● Online</p>
-            </div>
-        </div>
-
-        <div class="menu-title">MENU</div>
-
-        <ul class="menu">
-            <li class="active">👤 Thông tin khách hàng</li>
-            <li>🏨 Khách hàng đặt phòng</li>
-            <li>🚪 Đăng xuất</li>
-        </ul>
-    </div>
-
-    <div class="main">
-        <div class="topbar">
-            <div>☰</div>
-            <div>🔔 👤 Xin chào: admin</div>
-        </div>
-
-        <div class="content">
-
-            <div class="page-title">
-                <div>
-                    <h1>Thông tin khách hàng</h1>
-                    <p>Quản lý thông tin khách hàng trong hệ thống</p>
-                </div>
-
-                <div class="breadcrumb">
-                    Trang chủ / Thông tin khách hàng
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Tìm kiếm khách hàng</h2>
-
-                <div class="form-grid">
-                    <div>
-                        <label>Mã khách hàng</label>
-                        <input @bind="searchMaKH" placeholder="VD: KH0001" />
-                    </div>
-
-                    <div>
-                        <label>Tên khách hàng</label>
-                        <input @bind="searchTenKH" placeholder="Nhập tên khách hàng" />
-                    </div>
-
-                    <div>
-                        <label>Số điện thoại</label>
-                        <input @bind="searchSDT" placeholder="Nhập số điện thoại" />
-                    </div>
-
-                    <button class="btn-blue" @onclick="TimKiem">🔍 Tìm kiếm</button>
-                    <button class="btn-gray" @onclick="LamMoiTimKiem">↻ Làm mới</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>@(dangSua ? "Sửa khách hàng" : "Thêm khách hàng")</h2>
-
-                <div class="form-grid">
-                    <div>
-                        <label>Mã khách hàng</label>
-                        <input @bind="formKhachHang.MaKH" readonly />
-                    </div>
-
-                    <div>
-                        <label>Họ và tên</label>
-                        <input @bind="formKhachHang.TenKH" placeholder="VD: Nguyễn Văn An" />
-                    </div>
-
-                    <div>
-                        <label>Địa chỉ</label>
-                        <input @bind="formKhachHang.DiaChi" list="goiYDiaChi" placeholder="Nhập địa chỉ" />
-
-                        <datalist id="goiYDiaChi">
-                            @foreach (var dc in danhSachDiaChi)
-                            {
-                                <option value="@dc"></option>
-                            }
-                        </datalist>
-                    </div>
-
-                    <div>
-                        <label>Email</label>
-                        <input @bind="formKhachHang.Email" placeholder="VD: abc@gmail.com" />
-                    </div>
-
-                    <div>
-                        <label>Số điện thoại</label>
-                        <input @bind="formKhachHang.SDT" placeholder="VD: 0901234567 hoặc +84 901234567" />
-                    </div>
-
-                    <div>
-                        <label>Quốc tịch</label>
-                        <select @bind="formKhachHang.QuocTich">
-                            <option>Việt Nam</option>
-                            <option>Nước ngoài</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label>Loại giấy tờ</label>
-                        <select @bind="formKhachHang.LoaiGiayTo">
-                            <option>CCCD</option>
-                            <option>CMND</option>
-                            <option>Hộ chiếu</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label>Số giấy tờ</label>
-                        <input @bind="formKhachHang.SoGiayTo" placeholder="Nhập CCCD/CMND/Hộ chiếu" />
-                    </div>
-
-                    <button class="btn-green" @onclick="LuuKhachHang">
-                        @(dangSua ? "Cập nhật" : "+ Thêm khách hàng")
-                    </button>
-
-                    <button class="btn-gray" @onclick="HuyForm">Hủy</button>
-                </div>
-
-                @if (!string.IsNullOrWhiteSpace(thongBaoLoi))
-                {
-                    <div class="message-error">@thongBaoLoi</div>
-                }
-
-                @if (!string.IsNullOrWhiteSpace(thongBaoThanhCong))
-                {
-                    <div class="message-success">@thongBaoThanhCong</div>
-                }
-            </div>
-
-            <div class="card">
-                <h2>Danh sách khách hàng</h2>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Mã KH</th>
-                            <th>Họ và tên</th>
-                            <th>Địa chỉ</th>
-                            <th>Email</th>
-                            <th>SĐT</th>
-                            <th>Quốc tịch</th>
-                            <th>Loại giấy tờ</th>
-                            <th>Số giấy tờ</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @foreach (var kh in ketQuaTimKiem)
-                        {
-                            <tr>
-                                <td>@kh.MaKH</td>
-                                <td>@kh.TenKH</td>
-                                <td>@kh.DiaChi</td>
-                                <td>@kh.Email</td>
-                                <td>@kh.SDT</td>
-                                <td>@kh.QuocTich</td>
-                                <td>@kh.LoaiGiayTo</td>
-                                <td>@kh.SoGiayTo</td>
-                                <td>
-                                    <button class="btn-blue" @onclick="() => SuaKhachHang(kh)">✏</button>
-                                    <button class="btn-red" @onclick="() => XoaKhachHang(kh.MaKH)">🗑</button>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-
-                <p>Hiển thị @ketQuaTimKiem.Count khách hàng</p>
-            </div>
-
-            <footer>
-                © 2024 Quản Lý Khách Sạn. All rights reserved.
-            </footer>
-        </div>
-    </div>
-</div>
-
 @code {
     class KhachHang
     {
@@ -410,65 +284,21 @@
 
     List<KhachHang> danhSachKhachHang = new()
     {
-        new KhachHang
-        {
-            MaKH = "KH0001",
-            TenKH = "Nguyễn Văn An",
-            DiaChi = "123 Lê Lợi, Huế",
-            Email = "nguyenvanan@gmail.com",
-            SDT = "0901234567",
-            QuocTich = "Việt Nam",
-            LoaiGiayTo = "CCCD",
-            SoGiayTo = "123456789012"
-        },
-        new KhachHang
-        {
-            MaKH = "KH0002",
-            TenKH = "Trần Thị Bình",
-            DiaChi = "45 Nguyễn Huệ, Huế",
-            Email = "tranthibinh@gmail.com",
-            SDT = "0912345678",
-            QuocTich = "Việt Nam",
-            LoaiGiayTo = "CMND",
-            SoGiayTo = "234567890"
-        },
-        new KhachHang
-        {
-            MaKH = "KH0003",
-            TenKH = "Lê Văn Cường",
-            DiaChi = "78 Đống Đa, Huế",
-            Email = "levancuong@gmail.com",
-            SDT = "0923456789",
-            QuocTich = "Nước ngoài",
-            LoaiGiayTo = "Hộ chiếu",
-            SoGiayTo = "A1234567"
-        }
+        new KhachHang { MaKH = "KH0001", TenKH = "Nguyễn Văn An", DiaChi = "123 Lê Lợi, Huế", Email = "nguyenvanan@gmail.com", SDT = "0901234567", QuocTich = "Việt Nam", LoaiGiayTo = "CCCD", SoGiayTo = "123456789012" },
+        new KhachHang { MaKH = "KH0002", TenKH = "Trần Thị Bình", DiaChi = "45 Nguyễn Huệ, Huế", Email = "tranthibinh@gmail.com", SDT = "0912345678", QuocTich = "Việt Nam", LoaiGiayTo = "CMND", SoGiayTo = "234567890" },
+        new KhachHang { MaKH = "KH0003", TenKH = "Lê Văn Cường", DiaChi = "78 Đống Đa, Huế", Email = "levancuong@gmail.com", SDT = "0923456789", QuocTich = "Nước ngoài", LoaiGiayTo = "Hộ chiếu", SoGiayTo = "A1234567" }
     };
 
     List<KhachHang> ketQuaTimKiem = new();
-
     KhachHang formKhachHang = new();
-
     bool dangSua = false;
-
     string searchMaKH = "";
     string searchTenKH = "";
     string searchSDT = "";
-
     string thongBaoLoi = "";
     string thongBaoThanhCong = "";
 
-    List<string> danhSachDiaChi = new()
-    {
-        "123 Lê Lợi, Huế",
-        "45 Nguyễn Huệ, Huế",
-        "78 Đống Đa, Huế",
-        "10 Hùng Vương, Huế",
-        "25 Bà Triệu, Huế",
-        "12 Trần Phú, Huế",
-        "50 Nguyễn Sinh Cung, Huế",
-        "15 Trường Chinh, Huế"
-    };
+    List<string> danhSachDiaChi = new() { "123 Lê Lợi, Huế", "45 Nguyễn Huệ, Huế", "78 Đống Đa, Huế", "10 Hùng Vương, Huế", "25 Bà Triệu, Huế" };
 
     protected override void OnInitialized()
     {
@@ -479,58 +309,34 @@
     void TimKiem()
     {
         ketQuaTimKiem = danhSachKhachHang
-            .Where(kh =>
-                (string.IsNullOrWhiteSpace(searchMaKH) ||
-                 kh.MaKH.Contains(searchMaKH, StringComparison.OrdinalIgnoreCase)) &&
-
-                (string.IsNullOrWhiteSpace(searchTenKH) ||
-                 kh.TenKH.Contains(searchTenKH, StringComparison.OrdinalIgnoreCase)) &&
-
-                (string.IsNullOrWhiteSpace(searchSDT) ||
-                 kh.SDT.Contains(searchSDT))
-            )
+            .Where(kh => (string.IsNullOrWhiteSpace(searchMaKH) || kh.MaKH.Contains(searchMaKH, StringComparison.OrdinalIgnoreCase)) &&
+                         (string.IsNullOrWhiteSpace(searchTenKH) || kh.TenKH.Contains(searchTenKH, StringComparison.OrdinalIgnoreCase)) &&
+                         (string.IsNullOrWhiteSpace(searchSDT) || kh.SDT.Contains(searchSDT)))
             .OrderBy(kh => LaySoTrongMaKH(kh.MaKH))
             .ToList();
     }
 
     void LamMoiTimKiem()
     {
-        searchMaKH = "";
-        searchTenKH = "";
-        searchSDT = "";
+        searchMaKH = ""; searchTenKH = ""; searchSDT = "";
         SapXepKhachHang();
     }
 
     void LuuKhachHang()
     {
-        thongBaoLoi = "";
-        thongBaoThanhCong = "";
-
+        thongBaoLoi = ""; thongBaoThanhCong = "";
         ChuanHoaDuLieuNhap();
-
         string loi = KiemTraDuLieuKhachHang();
-
-        if (!string.IsNullOrWhiteSpace(loi))
-        {
-            thongBaoLoi = loi;
-            return;
-        }
+        if (!string.IsNullOrWhiteSpace(loi)) { thongBaoLoi = loi; return; }
 
         if (dangSua)
         {
             var kh = danhSachKhachHang.FirstOrDefault(x => x.MaKH == formKhachHang.MaKH);
-
             if (kh != null)
             {
-                kh.TenKH = formKhachHang.TenKH;
-                kh.DiaChi = formKhachHang.DiaChi;
-                kh.Email = formKhachHang.Email;
-                kh.SDT = formKhachHang.SDT;
-                kh.QuocTich = formKhachHang.QuocTich;
-                kh.LoaiGiayTo = formKhachHang.LoaiGiayTo;
-                kh.SoGiayTo = formKhachHang.SoGiayTo;
+                kh.TenKH = formKhachHang.TenKH; kh.DiaChi = formKhachHang.DiaChi; kh.Email = formKhachHang.Email;
+                kh.SDT = formKhachHang.SDT; kh.QuocTich = formKhachHang.QuocTich; kh.LoaiGiayTo = formKhachHang.LoaiGiayTo; kh.SoGiayTo = formKhachHang.SoGiayTo;
             }
-
             thongBaoThanhCong = "Cập nhật khách hàng thành công!";
         }
         else
@@ -546,63 +352,23 @@
                 LoaiGiayTo = formKhachHang.LoaiGiayTo,
                 SoGiayTo = formKhachHang.SoGiayTo
             });
-
             thongBaoThanhCong = "Thêm khách hàng thành công!";
         }
-
-        SapXepKhachHang();
-        ResetForm();
+        SapXepKhachHang(); ResetForm();
     }
 
     string KiemTraDuLieuKhachHang()
     {
-        if (string.IsNullOrWhiteSpace(formKhachHang.MaKH) ||
-            string.IsNullOrWhiteSpace(formKhachHang.TenKH) ||
-            string.IsNullOrWhiteSpace(formKhachHang.DiaChi) ||
-            string.IsNullOrWhiteSpace(formKhachHang.Email) ||
-            string.IsNullOrWhiteSpace(formKhachHang.SDT) ||
-            string.IsNullOrWhiteSpace(formKhachHang.QuocTich) ||
-            string.IsNullOrWhiteSpace(formKhachHang.LoaiGiayTo) ||
-            string.IsNullOrWhiteSpace(formKhachHang.SoGiayTo))
-        {
+        if (string.IsNullOrWhiteSpace(formKhachHang.MaKH) || string.IsNullOrWhiteSpace(formKhachHang.TenKH) || string.IsNullOrWhiteSpace(formKhachHang.DiaChi) ||
+            string.IsNullOrWhiteSpace(formKhachHang.Email) || string.IsNullOrWhiteSpace(formKhachHang.SDT) || string.IsNullOrWhiteSpace(formKhachHang.SoGiayTo))
             return "Vui lòng nhập đầy đủ thông tin!";
-        }
-
-        if (!Regex.IsMatch(formKhachHang.MaKH, @"^KH[0-9]{4}$"))
-        {
-            return "Mã khách hàng phải đúng cấu trúc KH + 4 số. Ví dụ: KH0004";
-        }
-
-        if (!dangSua && formKhachHang.MaKH != LayMaKhachHangTiepTheo())
-        {
-            return $"Mã khách hàng phải là mã tiếp theo: {LayMaKhachHangTiepTheo()}";
-        }
-
-        if (!dangSua && danhSachKhachHang.Any(x => x.MaKH.Equals(formKhachHang.MaKH, StringComparison.OrdinalIgnoreCase)))
-        {
-            return "Mã khách hàng đã tồn tại!";
-        }
-
-        if (!KiemTraHoTen(formKhachHang.TenKH))
-        {
-            return "Tên khách hàng phải ghi đầy đủ họ và tên, ít nhất 2 từ. Ví dụ: Nguyễn Văn An";
-        }
-
-        if (!Regex.IsMatch(formKhachHang.Email, @"^[a-zA-Z0-9._%+-]+@gmail\.com$"))
-        {
-            return "Email phải đúng cấu trúc và kết thúc bằng @gmail.com. Ví dụ: abc@gmail.com";
-        }
-
-        if (!KiemTraSoDienThoai(formKhachHang.SDT))
-        {
-            return "Số điện thoại không hợp lệ! Số Việt Nam bắt đầu bằng 03, 05, 07, 08, 09 và đủ 10 số. Số quốc tế ví dụ: +84 901234567";
-        }
-
-        if (!KiemTraGiayTo(formKhachHang.LoaiGiayTo, formKhachHang.SoGiayTo))
-        {
-            return "Giấy tờ không hợp lệ! CCCD: 12 số, CMND: 9 số, Hộ chiếu: 8-9 ký tự gồm chữ in hoa và số.";
-        }
-
+        if (!Regex.IsMatch(formKhachHang.MaKH, @"^KH[0-9]{4}$")) return "Mã khách hàng phải đúng cấu trúc KH + 4 số. Ví dụ: KH0004";
+        if (!dangSua && formKhachHang.MaKH != LayMaKhachHangTiepTheo()) return $"Mã khách hàng phải là mã tiếp theo: {LayMaKhachHangTiepTheo()}";
+        if (!dangSua && danhSachKhachHang.Any(x => x.MaKH.Equals(formKhachHang.MaKH, StringComparison.OrdinalIgnoreCase))) return "Mã khách hàng đã tồn tại!";
+        if (!KiemTraHoTen(formKhachHang.TenKH)) return "Tên khách hàng phải ghi đầy đủ họ và tên, ít nhất 2 từ.";
+        if (!Regex.IsMatch(formKhachHang.Email, @"^[a-zA-Z0-9._%+-]+@gmail\.com$")) return "Email phải đúng cấu trúc kết thúc bằng @gmail.com.";
+        if (!KiemTraSoDienThoai(formKhachHang.SDT)) return "Số điện thoại không hợp lệ!";
+        if (!KiemTraGiayTo(formKhachHang.LoaiGiayTo, formKhachHang.SoGiayTo)) return "Giấy tờ không hợp lệ!";
         return "";
     }
 
@@ -610,129 +376,61 @@
     {
         hoTen = Regex.Replace(hoTen.Trim(), @"\s+", " ");
         string[] parts = hoTen.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
         return parts.Length >= 2 && parts.All(p => p.Length >= 2);
     }
 
     bool KiemTraSoDienThoai(string sdt)
     {
         sdt = Regex.Replace(sdt.Trim(), @"\s+", " ");
-
-        bool soVietNam = Regex.IsMatch(sdt, @"^(03|05|07|08|09)[0-9]{8}$");
-        bool soQuocTe = Regex.IsMatch(sdt, @"^\+[0-9]{1,3}\s?[0-9]{8,12}$");
-
-        return soVietNam || soQuocTe;
+        return Regex.IsMatch(sdt, @"^(03|05|07|08|09)[0-9]{8}$") || Regex.IsMatch(sdt, @"^\+[0-9]{1,3}\s?[0-9]{8,12}$");
     }
 
     bool KiemTraGiayTo(string loaiGiayTo, string soGiayTo)
     {
         soGiayTo = soGiayTo.Trim();
-
-        if (loaiGiayTo == "CCCD")
-        {
-            return Regex.IsMatch(soGiayTo, @"^[0-9]{12}$");
-        }
-
-        if (loaiGiayTo == "CMND")
-        {
-            return Regex.IsMatch(soGiayTo, @"^[0-9]{9}$");
-        }
-
-        if (loaiGiayTo == "Hộ chiếu")
-        {
-            return Regex.IsMatch(soGiayTo, @"^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{8,9}$");
-        }
-
+        if (loaiGiayTo == "CCCD") return Regex.IsMatch(soGiayTo, @"^[0-9]{12}$");
+        if (loaiGiayTo == "CMND") return Regex.IsMatch(soGiayTo, @"^[0-9]{9}$");
+        if (loaiGiayTo == "Hộ chiếu") return Regex.IsMatch(soGiayTo, @"^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{8,9}$");
         return false;
     }
 
     void SuaKhachHang(KhachHang kh)
     {
-        dangSua = true;
-        thongBaoLoi = "";
-        thongBaoThanhCong = "";
-
-        formKhachHang = new KhachHang
-        {
-            MaKH = kh.MaKH,
-            TenKH = kh.TenKH,
-            DiaChi = kh.DiaChi,
-            Email = kh.Email,
-            SDT = kh.SDT,
-            QuocTich = kh.QuocTich,
-            LoaiGiayTo = kh.LoaiGiayTo,
-            SoGiayTo = kh.SoGiayTo
-        };
+        dangSua = true; thongBaoLoi = ""; thongBaoThanhCong = "";
+        formKhachHang = new KhachHang { MaKH = kh.MaKH, TenKH = kh.TenKH, DiaChi = kh.DiaChi, Email = kh.Email, SDT = kh.SDT, QuocTich = kh.QuocTich, LoaiGiayTo = kh.LoaiGiayTo, SoGiayTo = kh.SoGiayTo };
     }
 
     void XoaKhachHang(string maKH)
     {
         var kh = danhSachKhachHang.FirstOrDefault(x => x.MaKH == maKH);
-
-        if (kh != null)
-        {
-            danhSachKhachHang.Remove(kh);
-            thongBaoThanhCong = "Xóa khách hàng thành công!";
-        }
-
-        SapXepKhachHang();
-        ResetForm();
+        if (kh != null) { danhSachKhachHang.Remove(kh); thongBaoThanhCong = "Xóa khách hàng thành công!"; }
+        SapXepKhachHang(); ResetForm();
     }
 
-    void HuyForm()
-    {
-        thongBaoLoi = "";
-        thongBaoThanhCong = "";
-        ResetForm();
-    }
-
-    void ResetForm()
-    {
-        dangSua = false;
-        formKhachHang = new KhachHang();
-        TaoMaKhachHangMoi();
-    }
-
-    void TaoMaKhachHangMoi()
-    {
-        formKhachHang.MaKH = LayMaKhachHangTiepTheo();
-    }
+    void HuyForm() { thongBaoLoi = ""; thongBaoThanhCong = ""; ResetForm(); }
+    void ResetForm() { dangSua = false; formKhachHang = new KhachHang(); TaoMaKhachHangMoi(); }
+    void TaoMaKhachHangMoi() => formKhachHang.MaKH = LayMaKhachHangTiepTheo();
 
     string LayMaKhachHangTiepTheo()
     {
         int soLonNhat = 0;
-
         foreach (var kh in danhSachKhachHang)
         {
             int so = LaySoTrongMaKH(kh.MaKH);
-
-            if (so > soLonNhat)
-            {
-                soLonNhat = so;
-            }
+            if (so > soLonNhat) soLonNhat = so;
         }
-
         return "KH" + (soLonNhat + 1).ToString("D4");
     }
 
     int LaySoTrongMaKH(string maKH)
     {
         string so = new string(maKH.Where(char.IsDigit).ToArray());
-
-        if (int.TryParse(so, out int ketQua))
-        {
-            return ketQua;
-        }
-
-        return 0;
+        return int.TryParse(so, out int ketQua) ? ketQua : 0;
     }
 
     void SapXepKhachHang()
     {
-        danhSachKhachHang = danhSachKhachHang
-            .OrderBy(kh => LaySoTrongMaKH(kh.MaKH))
-            .ToList();
-
+        danhSachKhachHang = danhSachKhachHang.OrderBy(kh => LaySoTrongMaKH(kh.MaKH)).ToList();
         ketQuaTimKiem = danhSachKhachHang.ToList();
     }
 
