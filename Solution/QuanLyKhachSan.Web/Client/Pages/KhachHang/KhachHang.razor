@@ -1,0 +1,99 @@
+@page "/khach-hang"
+
+<PageTitle>Khách Hàng — Quản Lý Khách Sạn</PageTitle>
+
+<div class="page-khach-hang">
+    <div class="page-title-bar">
+        <div class="title-left">
+            <h1>Quản Lý Khách Hàng</h1>
+            <p>Danh sách và thông tin khách hàng trong hệ thống</p>
+        </div>
+        <div class="breadcrumb">Trang chủ / Khách Hàng</div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_errorMsg))
+    {
+        <div class="alert-error">⚠️ @_errorMsg</div>
+    }
+
+    <!-- Tìm kiếm -->
+    <div class="card">
+        <h3>🔍 Tìm Kiếm Khách Hàng</h3>
+        <div class="search-form">
+            <div class="form-group">
+                <label>Họ tên / SĐT / CCCD</label>
+                <input type="text" @bind="_searchText" placeholder="Nhập để tìm kiếm..." />
+            </div>
+            <button class="btn-primary" @onclick="TimKiem">🔍 Tìm kiếm</button>
+            <button class="btn-light" @onclick="LamMoi">↻ Làm mới</button>
+        </div>
+    </div>
+
+    <!-- Danh sách -->
+    <div class="card">
+        <div class="table-header">
+            <h3>Danh Sách Khách Hàng (@_totalRecord)</h3>
+            <button class="btn-success" @onclick="MoModalThem">+ Thêm khách hàng</button>
+        </div>
+
+        @if (_isLoading)
+        {
+            <div class="loading-indicator">⏳ Đang tải dữ liệu...</div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Họ và Tên</th>
+                            <th>SĐT</th>
+                            <th>Email</th>
+                            <th>Địa chỉ</th>
+                            <th>Số giấy tờ (CCCD)</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!_danhSach.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center" style="color:#94a3b8; padding:30px;">
+                                    Không có dữ liệu
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var kh in _danhSach)
+                            {
+                                <tr>
+                                    <td>@kh.CustomerId</td>
+                                    <td>@kh.FullName</td>
+                                    <td>@kh.PhoneNumber</td>
+                                    <td>@kh.Email</td>
+                                    <td>@kh.Address</td>
+                                    <td>@kh.Idcard</td>
+                                    <td class="td-actions">
+                                        <button class="btn-primary btn-sm" @onclick="() => MoModalSua(kh)">✏ Sửa</button>
+                                        <button class="btn-danger btn-sm" @onclick="() => XoaKhachHang(kh)">🗑 Xóa</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span>Hiển thị <b>@_danhSach.Count</b> / @_totalRecord khách hàng</span>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal Add/Edit -->
+<QuanLyKhachSan.Client.Pages.KhachHang.Components.ModalEditKhachHang
+    @ref="_modalEdit"
+    OnUpdateSubmit="OnModalSubmit" />

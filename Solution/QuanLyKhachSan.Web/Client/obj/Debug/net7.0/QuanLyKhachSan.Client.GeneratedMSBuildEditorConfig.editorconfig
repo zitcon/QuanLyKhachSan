@@ -1,0 +1,63 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net7.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v7.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = QuanLyKhachSan.Client
+build_property.RootNamespace = QuanLyKhachSan.Client
+build_property.ProjectDir = D:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\QuanLyKhachSan.Web\Client\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 7.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\QuanLyKhachSan.Web\Client
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 7.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/DatPhong/DatPhong.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGF0UGhvbmdcRGF0UGhvbmcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/KhachHang/Components/ModalEditKhachHang.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2hhY2hIYW5nXENvbXBvbmVudHNcTW9kYWxFZGl0S2hhY2hIYW5nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/KhachHang/KhachHang.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcS2hhY2hIYW5nXEtoYWNoSGFuZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/Phong/Components/ModalEditPhong.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhvbmdcQ29tcG9uZW50c1xNb2RhbEVkaXRQaG9uZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Pages/Phong/Phong.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhvbmdcUGhvbmcucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/Shared/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AnBinh/SourceCode/Vinahelp/NguyenKhanh/QuanLyKhachSan/Solution/QuanLyKhachSan.Web/Client/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
