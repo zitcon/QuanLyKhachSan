@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "hia0ulYi",
+  "version": "kNslr0Rg",
   "assets": [
     {
       "hash": "sha256-jVVjtypPKSduMsVKL6GkjV/asyQpzxJBcHmz7l6U84c=",
@@ -134,27 +134,27 @@ self.assetsManifest = {
       "url": "_framework/Newtonsoft.Json.dll"
     },
     {
-      "hash": "sha256-9rbQemUhN6y9a8yue/u7m3OePZ8lp4I4ZMW+2kOPbGU=",
+      "hash": "sha256-fH2JFc/Gcwgw5ZRqmtHr+XVXaD3CIH8e7eOxXeyWpiE=",
       "url": "_framework/QuanLyKhachSan.Client.dll"
     },
     {
-      "hash": "sha256-aM2MNt6A0mF0UKA/kMcuO79mBnBuQpK/INATXU2KeUI=",
+      "hash": "sha256-q8vuUjplz+oJYvoTtPUOXGg4KP0o8pTdaNDz8UMh7ec=",
       "url": "_framework/QuanLyKhachSan.Client.pdb"
     },
     {
-      "hash": "sha256-j4TwWVil3BnpKsZ+RmJGXZe1G6N0QmS8vU5yV6oKF1c=",
+      "hash": "sha256-pbINCWKNnOXl2D6B16x5atJNdJcdwt4YNiw9vXbFE/A=",
       "url": "_framework/QuanLyKhachSan.Shared.dll"
     },
     {
-      "hash": "sha256-4+NZ0INA/idvfIkS3Z1rWvErmDaiJ0nO+PFOIAOTAsM=",
+      "hash": "sha256-qowywgPTkiBsvq4uVOe0DJxai2BPEcBsY5EvXnZ0Cag=",
       "url": "_framework/QuanLyKhachSan.Shared.pdb"
     },
     {
-      "hash": "sha256-9KM+tA1UIfr7Wpf9iw1uQg/ksBZhpcmbIUepF17Adso=",
+      "hash": "sha256-Z3mqX8QmWMwDLTf9XN4UCyoHmeMZM0e4yqGYbJtpT1M=",
       "url": "_framework/QuanLyKhachSan.Types.dll"
     },
     {
-      "hash": "sha256-Fb73r+JiMoxCYOhPdjCegMIzN0gZECd8Bl8ofx9O3w8=",
+      "hash": "sha256-7lAcHWNz6MZo+RgBXENHUVimv0Z8i+ZZ+CCvgzE7Pcs=",
       "url": "_framework/QuanLyKhachSan.Types.pdb"
     },
     {
@@ -802,35 +802,35 @@ self.assetsManifest = {
       "url": "_framework/System.dll"
     },
     {
-      "hash": "sha256-CQFbFSKWUcO/YQvlYIXCDggXeSeit3OIx9WF8GQXiLE=",
+      "hash": "sha256-8544lFguIIw0WlAQ69fdPXWDSkE1yWBJDiNMIX5GEK0=",
       "url": "_framework/Vinahelp.Common.Blazor.Client.dll"
     },
     {
-      "hash": "sha256-MSmasjW601yeGVidCOgNbeAEpVmwqCQEplSwIkrQFmo=",
+      "hash": "sha256-EvyEFxq9yGMzxqx0XAftJvaDi9HRm6mGsq+iSRr8n8c=",
       "url": "_framework/Vinahelp.Common.Blazor.Client.pdb"
     },
     {
-      "hash": "sha256-Z6gcra2l/kjQ+52aDIZwScZQ6voAk5n1X15J94bp3nI=",
+      "hash": "sha256-+XAfHGGBSftg3t0ZipqYebCqTaVSo+i/gQxY2KB2Yeg=",
       "url": "_framework/Vinahelp.Common.Shared.dll"
     },
     {
-      "hash": "sha256-gThsiaoLvEdS7J1WXpiVrH6eWkP+/0jILqrQSIK95aA=",
+      "hash": "sha256-VKgP0w2IOAMbWpkKoYBIkQ0Tq7jW70Up6/iZWKurob0=",
       "url": "_framework/Vinahelp.Common.Shared.pdb"
     },
     {
-      "hash": "sha256-Ns7VVMkqAfvu40WB2c+D+DRUM+Az6Dy/e01fHtwTuXg=",
+      "hash": "sha256-o9WD0YEXCxwhxtU2NH5HSX6A64Iak4BONpfc8kxgI7k=",
       "url": "_framework/Vinahelp.Common.dll"
     },
     {
-      "hash": "sha256-WAZmGqCWTZbiBLifYzlfV1RiXXI4FvwB35feFFUsqIQ=",
+      "hash": "sha256-T8fG5Nx8Af93H8Chsx2CiPgxHCTty5TNAZJ+SyzT128=",
       "url": "_framework/Vinahelp.Common.pdb"
     },
     {
-      "hash": "sha256-tPuI52HHDb5nmy1PAytohsxijKcsx/WMFIakMXaWDGw=",
+      "hash": "sha256-NIG5CfxWIqfEub5Nv4DYGNXoK6v67kVud6Tcrt0Tya8=",
       "url": "_framework/Vinahelp.NetCore.Logs.dll"
     },
     {
-      "hash": "sha256-t2xr1y3ZKAqe0aDFSKOzWPk2Pij29GicEFILQgbCBZ0=",
+      "hash": "sha256-lZjwJtJrkMSMiLrboNHMzBJxJLTWqM8jEUWFhE9QUUU=",
       "url": "_framework/Vinahelp.NetCore.Logs.pdb"
     },
     {
@@ -838,7 +838,7 @@ self.assetsManifest = {
       "url": "_framework/WindowsBase.dll"
     },
     {
-      "hash": "sha256-X83CcKScHSbIJ6ncTX6vzzSxRBn96QtBJ6Cr8heYNT8=",
+      "hash": "sha256-RbKPeUGh9li81UUAKO/gEIozJDy4JLH2kxwrtjgBRYs=",
       "url": "_framework/blazor.boot.json"
     },
     {

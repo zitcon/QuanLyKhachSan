@@ -2,7 +2,12 @@
 @model BaseViewModel
 
 @{
-    string cssUrl = ViewData["CssUrl"] as string ?? $"/themes/desktop-all.min.css?v={Constant.VersionNumber}";
+    string cssUrl = "/themes/desktop-all.min.css";
+    if (Model.DeviceType == Device.Mobile)
+    {
+        cssUrl = "/themes/mobile-all.min.css";
+    }
+    cssUrl = $"{cssUrl}?v={Constant.VersionNumber}";
 }
 
 <!DOCTYPE html>

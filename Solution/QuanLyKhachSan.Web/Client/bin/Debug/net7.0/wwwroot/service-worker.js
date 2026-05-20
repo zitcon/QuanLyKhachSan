@@ -1,3 +1,3 @@
-/* Manifest version: hia0ulYi */
+/* Manifest version: kNslr0Rg */
 // Minimal service worker
 self.addEventListener('fetch', () => { });

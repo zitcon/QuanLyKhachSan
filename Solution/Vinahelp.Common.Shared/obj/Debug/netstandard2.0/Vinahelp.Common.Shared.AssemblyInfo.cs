@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Vinahelp.Common.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e5b312fe557a25e4e468e621273345bed36823f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6df6b630f0aab7b6b5f27a43f6cac097970a7f98")]
 [assembly: System.Reflection.AssemblyProductAttribute("Vinahelp.Common.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Vinahelp.Common.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

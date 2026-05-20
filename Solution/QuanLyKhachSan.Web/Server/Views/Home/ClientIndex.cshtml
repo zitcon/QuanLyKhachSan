@@ -1,14 +1,6 @@
 @model BaseViewModel
 @{
     Layout = "~/Views/Layouts/_LayoutClient.cshtml";
-    
-    string cssUrl = "/themes/desktop-all.min.css";
-    if (Model.DeviceType == Device.Mobile)
-    {
-        cssUrl = "/themes/mobile-all.min.css";
-    }
-    cssUrl = $"{cssUrl}?v={Constant.VersionNumber}";
-    ViewData["CssUrl"] = cssUrl;
 }
 
 <div id="app">
