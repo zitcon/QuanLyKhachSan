@@ -1,0 +1,310 @@
+// =============================================
+// _main.scss — Layout tổng thể: body, sidebar, topbar, content
+// Dựa theo SampleStyle/Client/MainLayout.razor
+// =============================================
+
+// Variables
+$color-sidebar-bg: #0a2240;
+$color-sidebar-text: #94a3b8;
+$color-topbar-bg: #0066cc;
+$color-topbar-text: #ffffff;
+$color-content-bg: #f8fafc;
+$color-body-bg: #f4f6f9;
+$color-active-nav: #0076ff;
+$color-active-border: #38bdf8;
+$color-online: #10b981;
+$font-main: 'Inter', system-ui, -apple-system, sans-serif;
+
+// Reset
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: $font-main;
+    background-color: $color-body-bg;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+// =============================================
+// LOADING SCREEN
+// =============================================
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: $color-sidebar-bg;
+    color: #fff;
+    font-family: $font-main;
+
+    p {
+        margin-top: 16px;
+        font-size: 14px;
+        color: $color-sidebar-text;
+    }
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: $color-topbar-bg;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// =============================================
+// PAGE LAYOUT
+// =============================================
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+// =============================================
+// TOPBAR
+// =============================================
+.top-bar {
+    height: 60px;
+    background: $color-topbar-bg;
+    color: $color-topbar-text;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .brand-title {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+
+        span.brand-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+    }
+
+    .top-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+
+        .bell-icon {
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+        .user-welcome {
+            b {
+                margin-left: 4px;
+            }
+        }
+    }
+}
+
+// =============================================
+// MAIN BODY (Sidebar + Content)
+// =============================================
+.main-body {
+    display: flex;
+    flex: 1;
+}
+
+// =============================================
+// SIDEBAR
+// =============================================
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: $color-sidebar-bg;
+    color: $color-sidebar-text;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+    min-height: calc(100vh - 60px);
+
+    // Admin profile block
+    .admin-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 20px 20px;
+        border-bottom: 1px solid #1e293b;
+        margin-bottom: 16px;
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .status-online {
+            font-size: 12px;
+            color: $color-online;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+
+            .dot {
+                width: 7px;
+                height: 7px;
+                background: $color-online;
+                border-radius: 50%;
+                display: inline-block;
+                animation: pulse-green 2s infinite;
+            }
+        }
+    }
+
+    // Section label
+    .menu-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: #475569;
+        padding: 0 20px;
+        margin-bottom: 8px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    // Nav menu
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0 10px;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        color: $color-sidebar-text;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 6px;
+        border-left: 3px solid transparent;
+        transition: all 0.18s ease;
+
+        .icon {
+            font-size: 17px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        &.active {
+            background: $color-active-nav;
+            color: #ffffff;
+            border-left-color: $color-active-border;
+            font-weight: 600;
+        }
+
+        &.nav-logout {
+            margin-top: 20px;
+            border-top: 1px solid #1e293b;
+            border-radius: 0 0 6px 6px;
+            padding-top: 14px;
+        }
+    }
+}
+
+// =============================================
+// CONTENT AREA
+// =============================================
+.content-body {
+    flex: 1;
+    padding: 24px;
+    background-color: $color-content-bg;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+// =============================================
+// BLAZOR ERROR UI
+// =============================================
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+
+    .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+}
+
+// =============================================
+// ANIMATIONS
+// =============================================
+@keyframes pulse-green {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}

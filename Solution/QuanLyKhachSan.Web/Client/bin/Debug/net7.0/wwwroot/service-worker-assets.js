@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "5MxOO2sm",
+  "version": "hia0ulYi",
   "assets": [
     {
       "hash": "sha256-jVVjtypPKSduMsVKL6GkjV/asyQpzxJBcHmz7l6U84c=",
@@ -134,27 +134,27 @@ self.assetsManifest = {
       "url": "_framework/Newtonsoft.Json.dll"
     },
     {
-      "hash": "sha256-P/dM7uiBW/AqbDe3f/WYGl+nDZp1vkfmvvGIE7p0xDw=",
+      "hash": "sha256-9rbQemUhN6y9a8yue/u7m3OePZ8lp4I4ZMW+2kOPbGU=",
       "url": "_framework/QuanLyKhachSan.Client.dll"
     },
     {
-      "hash": "sha256-WFn0H7+ts5RfHGrFvv/cfUfir3JZP4XGoWl6eTBA/28=",
+      "hash": "sha256-aM2MNt6A0mF0UKA/kMcuO79mBnBuQpK/INATXU2KeUI=",
       "url": "_framework/QuanLyKhachSan.Client.pdb"
     },
     {
-      "hash": "sha256-vldgQLLQzNkZ+Fm9KsIc4qJKkZ4Q303rXDQWob6wETg=",
+      "hash": "sha256-j4TwWVil3BnpKsZ+RmJGXZe1G6N0QmS8vU5yV6oKF1c=",
       "url": "_framework/QuanLyKhachSan.Shared.dll"
     },
     {
-      "hash": "sha256-e2+UjN9vtRYrztjpcm9c0scisi1pPa/c3O0qfWRzlqs=",
+      "hash": "sha256-4+NZ0INA/idvfIkS3Z1rWvErmDaiJ0nO+PFOIAOTAsM=",
       "url": "_framework/QuanLyKhachSan.Shared.pdb"
     },
     {
-      "hash": "sha256-Je22UZ8N+i70Va4g8jpjQqoQ3ARd4i+xzz4jnA6SGCs=",
+      "hash": "sha256-9KM+tA1UIfr7Wpf9iw1uQg/ksBZhpcmbIUepF17Adso=",
       "url": "_framework/QuanLyKhachSan.Types.dll"
     },
     {
-      "hash": "sha256-Tgk0RGb+8mkBwKkoO735yhZBGQHVoYhUqn9isMkMpCw=",
+      "hash": "sha256-Fb73r+JiMoxCYOhPdjCegMIzN0gZECd8Bl8ofx9O3w8=",
       "url": "_framework/QuanLyKhachSan.Types.pdb"
     },
     {
@@ -802,35 +802,35 @@ self.assetsManifest = {
       "url": "_framework/System.dll"
     },
     {
-      "hash": "sha256-dfptWv62u3RpxsjJGxYgpmjMCXiFKLWhBvZJC/zKSkI=",
+      "hash": "sha256-CQFbFSKWUcO/YQvlYIXCDggXeSeit3OIx9WF8GQXiLE=",
       "url": "_framework/Vinahelp.Common.Blazor.Client.dll"
     },
     {
-      "hash": "sha256-A40aa/Trrji7DOMpm9XLzhxtabINfwok8cSjZwBTNLM=",
+      "hash": "sha256-MSmasjW601yeGVidCOgNbeAEpVmwqCQEplSwIkrQFmo=",
       "url": "_framework/Vinahelp.Common.Blazor.Client.pdb"
     },
     {
-      "hash": "sha256-5hN2NbY6PT+ojBNinltHnfKC8u2aMlWfxNelJih5IEc=",
+      "hash": "sha256-Z6gcra2l/kjQ+52aDIZwScZQ6voAk5n1X15J94bp3nI=",
       "url": "_framework/Vinahelp.Common.Shared.dll"
     },
     {
-      "hash": "sha256-hJLWs5XeB+uDrE/96Bsv76Nv5FjP3ad5sZUp4g87ESA=",
+      "hash": "sha256-gThsiaoLvEdS7J1WXpiVrH6eWkP+/0jILqrQSIK95aA=",
       "url": "_framework/Vinahelp.Common.Shared.pdb"
     },
     {
-      "hash": "sha256-zDrLqwOhQD6zxpBjml/4MKfbYx20rz3zl/WUBHNKpa0=",
+      "hash": "sha256-Ns7VVMkqAfvu40WB2c+D+DRUM+Az6Dy/e01fHtwTuXg=",
       "url": "_framework/Vinahelp.Common.dll"
     },
     {
-      "hash": "sha256-/DRqpDCPBHTrUgON+if92Va2ZJjKnp0wqfjMGAFipbU=",
+      "hash": "sha256-WAZmGqCWTZbiBLifYzlfV1RiXXI4FvwB35feFFUsqIQ=",
       "url": "_framework/Vinahelp.Common.pdb"
     },
     {
-      "hash": "sha256-CyB6sQHlJJEMFRWB1fL0gjeN/Z7CMd+cxk12hOLBlok=",
+      "hash": "sha256-tPuI52HHDb5nmy1PAytohsxijKcsx/WMFIakMXaWDGw=",
       "url": "_framework/Vinahelp.NetCore.Logs.dll"
     },
     {
-      "hash": "sha256-QKQMKCPRi46v1hkTP01cOI77d12vs+AgAe6H9f38fmU=",
+      "hash": "sha256-t2xr1y3ZKAqe0aDFSKOzWPk2Pij29GicEFILQgbCBZ0=",
       "url": "_framework/Vinahelp.NetCore.Logs.pdb"
     },
     {
@@ -838,7 +838,7 @@ self.assetsManifest = {
       "url": "_framework/WindowsBase.dll"
     },
     {
-      "hash": "sha256-wH18Fa1gGgZ+3uJ2dCCWt+aIMzrWyt9X7SDk3Fxf2WA=",
+      "hash": "sha256-X83CcKScHSbIJ6ncTX6vzzSxRBn96QtBJ6Cr8heYNT8=",
       "url": "_framework/blazor.boot.json"
     },
     {
@@ -882,11 +882,11 @@ self.assetsManifest = {
       "url": "_framework/netstandard.dll"
     },
     {
-      "hash": "sha256-k7XdFPjftN7fnre27/M9aiU1NVoXD4ahFALLStYfsPE=",
+      "hash": "sha256-6usqd0Hiqb7vbq+JgFKsv+alhG7QgwzESyG94MsKDzM=",
       "url": "index.html"
     },
     {
-      "hash": "sha256-lUh+D6VPTYN5ZbGpJZ//Ezt1xhzuonIp54NXXO1ZjNI=",
+      "hash": "sha256-1+8DcPLP1xaz1QqtCwcdicQvn47bhaomwLSAEl6i+xI=",
       "url": "manifest.json"
     },
     {
@@ -896,6 +896,14 @@ self.assetsManifest = {
     {
       "hash": "sha256-2hjNr37CaoxmURPPsA291gR/a4IeCBmo/zdP5q7iPQ4=",
       "url": "themes/desktop-all.min.css"
+    },
+    {
+      "hash": "sha256-Pq2xYZMSdXx3xZ2BzXhS4yOlm4YlS1S0yALTK7suePg=",
+      "url": "themes/mobile-all.css"
+    },
+    {
+      "hash": "sha256-2hjNr37CaoxmURPPsA291gR/a4IeCBmo/zdP5q7iPQ4=",
+      "url": "themes/mobile-all.min.css"
     }
   ]
 };

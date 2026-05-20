@@ -1,0 +1,25 @@
+@using QuanLyKhachSan.Shared
+@model BaseViewModel
+
+@{
+    string cssUrl = ViewData["CssUrl"] as string ?? $"/themes/desktop-all.min.css?v={Constant.VersionNumber}";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản Lý Khách Sạn</title>
+    <base href="/" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Động tải theme được compile từ SCSS -->
+    <link href="@cssUrl" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+</head>
+<body>
+    @RenderBody()
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

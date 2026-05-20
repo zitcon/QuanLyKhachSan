@@ -1,0 +1,12 @@
+[
+  {
+    "outputFile": "wwwroot/themes/desktop-all.css",
+    "inputFile": "Themes/Desktop/all.scss",
+    "minify": {
+      "enabled": true
+    },
+    "options": {
+      "sourceMap": true
+    }
+  }
+]

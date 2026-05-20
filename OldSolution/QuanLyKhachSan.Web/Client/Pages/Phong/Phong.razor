@@ -1,0 +1,79 @@
+@page "/phong"
+
+<PageTitle>Quản Lý Phòng — Quản Lý Khách Sạn</PageTitle>
+
+<div class="page-phong">
+    <div class="page-title-bar">
+        <div class="title-left">
+            <h1>Quản Lý Phòng</h1>
+            <p>Thông tin các phòng trong khách sạn</p>
+        </div>
+        <div class="breadcrumb">Trang chủ / Quản Lý Phòng</div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_errorMsg))
+    {
+        <div class="alert-error">⚠️ @_errorMsg</div>
+    }
+
+    <!-- Tìm kiếm -->
+    <div class="card">
+        <h3>🔍 Tìm Kiếm Phòng</h3>
+        <div class="search-form">
+            <div class="form-group">
+                <label>Tên phòng</label>
+                <input type="text" @bind="_searchTen" placeholder="VD: Phòng 101..." />
+            </div>
+            <button class="btn-primary" @onclick="TimKiem">🔍 Tìm kiếm</button>
+            <button class="btn-light" @onclick="LamMoi">↻ Làm mới</button>
+        </div>
+    </div>
+
+    <!-- Danh sách phòng -->
+    <div class="card">
+        <div class="table-header">
+            <h3>Danh Sách Phòng</h3>
+            <button class="btn-success" @onclick="MoModalThem">+ Thêm phòng mới</button>
+        </div>
+
+        @if (_isLoading)
+        {
+            <div class="loading-indicator">⏳ Đang tải dữ liệu...</div>
+        }
+        else if (!_danhSach.Any())
+        {
+            <p style="text-align:center; color:#94a3b8; padding:30px 0;">Không có dữ liệu phòng.</p>
+        }
+        else
+        {
+            <div class="rooms-list">
+                @foreach (var p in _danhSach)
+                {
+                    <div class="room-card">
+                        <div class="room-info">
+                            <p class="room-name">🛏️ @p.Name</p>
+                            <div class="room-meta">
+                                <span>🆔 ID: <b>@p.RoomId</b></span>
+                                <span>👥 Sức chứa: <b>@p.Capacity người</b></span>
+                            </div>
+                        </div>
+                        <div class="room-actions">
+                            <div class="room-price">@p.Price.ToString("N0") ₫/ngày</div>
+                            <button class="btn-primary btn-sm" @onclick="() => MoModalSua(p)">✏ Sửa</button>
+                            <button class="btn-danger btn-sm" @onclick="() => XoaPhong(p)">🗑 Xóa</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="table-footer">
+            <span>Tổng: <b>@_danhSach.Count</b> phòng</span>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Add/Edit -->
+<QuanLyKhachSan.Client.Pages.Phong.Components.ModalEditPhong
+    @ref="_modalEdit"
+    OnUpdateSubmit="OnModalSubmit" />

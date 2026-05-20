@@ -1,27 +1,25 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quản Lý Khách Sạn</title>
-    <base href="~/" />
-    <link rel="stylesheet" href="~/css/app.css" />
-    <link rel="icon" type="image/png" href="~/favicon.png" />
-</head>
-<body>
-    <app>
-        <div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:Inter,sans-serif;color:#4F46E5">
-            <div style="text-align:center">
-                <div style="font-size:2rem;font-weight:700;margin-bottom:0.5rem">🏨 Quản Lý Khách Sạn</div>
-                <div>Đang tải ứng dụng...</div>
-            </div>
-        </div>
-    </app>
+@model BaseViewModel
+@{
+    Layout = "~/Views/Layouts/_LayoutClient.cshtml";
+    
+    string cssUrl = "/themes/desktop-all.min.css";
+    if (Model.DeviceType == Device.Mobile)
+    {
+        cssUrl = "/themes/mobile-all.min.css";
+    }
+    cssUrl = $"{cssUrl}?v={Constant.VersionNumber}";
+    ViewData["CssUrl"] = cssUrl;
+}
 
-    <div id="blazor-error-ui">
-        Có lỗi xảy ra. <a href="" class="reload">Tải lại</a>
-        <a class="dismiss">🗙</a>
+<div id="app">
+    <div class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Đang tải hệ thống...</p>
     </div>
-    <script src="_framework/blazor.webassembly.js"></script>
-</body>
-</html>
+</div>
+
+<div id="blazor-error-ui">
+    Đã xảy ra lỗi không mong muốn.
+    <a href="" class="reload">Tải lại</a>
+    <a class="dismiss">🗙</a>
+</div>

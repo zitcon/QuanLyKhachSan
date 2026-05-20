@@ -1,7 +1,7 @@
 {
   "entryAssembly": "QuanLyKhachSan.Client",
   "resources": {
-    "hash": "sha256-sygtOWQ0+magduePfWPvZMXXEJ8GUbmZVNa4Be1wS3o=",
+    "hash": "sha256-OigehRiBA1cNyZpt87Sj+0bwxu2moLoF5gCrBnxDq0A=",
     "runtime": {
       "dotnet.js": "sha256-eaJTmow4t8eE7FZMZR5Ja41JMOefGCbIYDTdpclGsac=",
       "dotnet.timezones.blat": "sha256-gbATD5HDsHYtW8vdPYh9iSBY4O5CjvMeCSF5xXWF1xo=",
@@ -207,24 +207,24 @@
       "mscorlib.dll": "sha256-HYyp9hO+GKFyupcEiY1PxtBBXbHzefsO3Q8RiQTaNCA=",
       "netstandard.dll": "sha256-N5CcC3sLzGBesbmeJAp5bwxABN9u7SwkIO5qfFjzoik=",
       "System.Private.CoreLib.dll": "sha256-bJS1DJmhjP7PvegYG+Z8O9EDtRY78HKinA3LUMVLlSQ=",
-      "QuanLyKhachSan.Shared.dll": "sha256-vldgQLLQzNkZ+Fm9KsIc4qJKkZ4Q303rXDQWob6wETg=",
-      "QuanLyKhachSan.Types.dll": "sha256-Je22UZ8N+i70Va4g8jpjQqoQ3ARd4i+xzz4jnA6SGCs=",
-      "Vinahelp.Common.Blazor.Client.dll": "sha256-dfptWv62u3RpxsjJGxYgpmjMCXiFKLWhBvZJC/zKSkI=",
-      "Vinahelp.Common.dll": "sha256-zDrLqwOhQD6zxpBjml/4MKfbYx20rz3zl/WUBHNKpa0=",
-      "Vinahelp.Common.Shared.dll": "sha256-5hN2NbY6PT+ojBNinltHnfKC8u2aMlWfxNelJih5IEc=",
-      "Vinahelp.NetCore.Logs.dll": "sha256-CyB6sQHlJJEMFRWB1fL0gjeN/Z7CMd+cxk12hOLBlok=",
+      "QuanLyKhachSan.Shared.dll": "sha256-j4TwWVil3BnpKsZ+RmJGXZe1G6N0QmS8vU5yV6oKF1c=",
+      "QuanLyKhachSan.Types.dll": "sha256-9KM+tA1UIfr7Wpf9iw1uQg/ksBZhpcmbIUepF17Adso=",
+      "Vinahelp.Common.Blazor.Client.dll": "sha256-CQFbFSKWUcO/YQvlYIXCDggXeSeit3OIx9WF8GQXiLE=",
+      "Vinahelp.Common.dll": "sha256-Ns7VVMkqAfvu40WB2c+D+DRUM+Az6Dy/e01fHtwTuXg=",
+      "Vinahelp.Common.Shared.dll": "sha256-Z6gcra2l/kjQ+52aDIZwScZQ6voAk5n1X15J94bp3nI=",
+      "Vinahelp.NetCore.Logs.dll": "sha256-tPuI52HHDb5nmy1PAytohsxijKcsx/WMFIakMXaWDGw=",
       "Common.TypeConverters.dll": "sha256-jVVjtypPKSduMsVKL6GkjV/asyQpzxJBcHmz7l6U84c=",
-      "QuanLyKhachSan.Client.dll": "sha256-P/dM7uiBW/AqbDe3f/WYGl+nDZp1vkfmvvGIE7p0xDw="
+      "QuanLyKhachSan.Client.dll": "sha256-9rbQemUhN6y9a8yue/u7m3OePZ8lp4I4ZMW+2kOPbGU="
     },
     "pdb": {
-      "QuanLyKhachSan.Shared.pdb": "sha256-e2+UjN9vtRYrztjpcm9c0scisi1pPa/c3O0qfWRzlqs=",
-      "Vinahelp.NetCore.Logs.pdb": "sha256-QKQMKCPRi46v1hkTP01cOI77d12vs+AgAe6H9f38fmU=",
-      "Vinahelp.Common.Shared.pdb": "sha256-hJLWs5XeB+uDrE/96Bsv76Nv5FjP3ad5sZUp4g87ESA=",
-      "Vinahelp.Common.Blazor.Client.pdb": "sha256-A40aa/Trrji7DOMpm9XLzhxtabINfwok8cSjZwBTNLM=",
-      "Vinahelp.Common.pdb": "sha256-/DRqpDCPBHTrUgON+if92Va2ZJjKnp0wqfjMGAFipbU=",
-      "QuanLyKhachSan.Types.pdb": "sha256-Tgk0RGb+8mkBwKkoO735yhZBGQHVoYhUqn9isMkMpCw=",
+      "QuanLyKhachSan.Shared.pdb": "sha256-4+NZ0INA/idvfIkS3Z1rWvErmDaiJ0nO+PFOIAOTAsM=",
+      "Vinahelp.NetCore.Logs.pdb": "sha256-t2xr1y3ZKAqe0aDFSKOzWPk2Pij29GicEFILQgbCBZ0=",
+      "Vinahelp.Common.Shared.pdb": "sha256-gThsiaoLvEdS7J1WXpiVrH6eWkP+/0jILqrQSIK95aA=",
+      "Vinahelp.Common.Blazor.Client.pdb": "sha256-MSmasjW601yeGVidCOgNbeAEpVmwqCQEplSwIkrQFmo=",
+      "Vinahelp.Common.pdb": "sha256-WAZmGqCWTZbiBLifYzlfV1RiXXI4FvwB35feFFUsqIQ=",
+      "QuanLyKhachSan.Types.pdb": "sha256-Fb73r+JiMoxCYOhPdjCegMIzN0gZECd8Bl8ofx9O3w8=",
       "Common.TypeConverters.pdb": "sha256-sgVWk5hnLm5BeDHGEXmOJh5kgFPLLIWaTc6Kj7EQzI8=",
-      "QuanLyKhachSan.Client.pdb": "sha256-WFn0H7+ts5RfHGrFvv/cfUfir3JZP4XGoWl6eTBA/28="
+      "QuanLyKhachSan.Client.pdb": "sha256-aM2MNt6A0mF0UKA/kMcuO79mBnBuQpK/INATXU2KeUI="
     },
     "runtimeAssets": {
       "dotnet.wasm": {

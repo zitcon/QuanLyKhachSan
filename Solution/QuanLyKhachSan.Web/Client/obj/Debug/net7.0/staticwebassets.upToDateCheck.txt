@@ -2,3 +2,5 @@ wwwroot\index.html
 wwwroot\manifest.json
 wwwroot\themes\desktop-all.css
 wwwroot\themes\desktop-all.min.css
+wwwroot\themes\mobile-all.css
+wwwroot\themes\mobile-all.min.css

@@ -8,17 +8,15 @@
 
 using Microsoft.AspNetCore.Mvc;
 using QuanLyKhachSan.Server.Core.Builder;
+using QuanLyKhachSan.Server.Models;
+using Wangkanai.Detection.Services;
 
 namespace QuanLyKhachSan.Server.Controllers.Mvc
 {
     public class HomeController : BaseController
     {
-        public HomeController(IAppBuilder appBuilder) : base(appBuilder) { }
-
-        public IActionResult Index()
-        {
-            return View();
-        }
+        public HomeController(IAppBuilder appBuilder, IDetectionService detection) 
+            : base(appBuilder, detection) { }
 
         /// <summary>
         /// Entry point cho Blazor WASM Client — trả về ClientIndex.cshtml
@@ -26,7 +24,9 @@ namespace QuanLyKhachSan.Server.Controllers.Mvc
         /// </summary>
         public IActionResult ClientIndex()
         {
-            return View();
+            HomeViewModel viewModel = new HomeViewModel();
+            viewModel.DeviceType = DeviceType;
+            return View("~/Views/Home/ClientIndex.cshtml", viewModel);
         }
     }
 }

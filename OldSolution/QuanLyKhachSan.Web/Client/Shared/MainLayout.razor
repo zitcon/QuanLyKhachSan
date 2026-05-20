@@ -1,0 +1,51 @@
+@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="top-bar">
+        <div class="brand-title">
+            <span class="brand-icon">🏨</span> QUẢN LÝ KHÁCH SẠN
+        </div>
+        <div class="top-bar-right">
+            <span class="bell-icon" title="Thông báo">🔔</span>
+            <span class="user-welcome">👤 Xin chào: <b>Admin</b></span>
+        </div>
+    </div>
+
+    <div class="main-body">
+        <div class="sidebar">
+            <div class="admin-profile">
+                <div class="avatar">👤</div>
+                <div class="profile-info">
+                    <div class="admin-name">Admin</div>
+                    <div class="status-online">
+                        <span class="dot"></span> Online
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU CHÍNH</div>
+
+            <nav class="nav-menu">
+                <NavLink class="nav-item" href="" Match="NavLinkMatch.All">
+                    <span class="icon">🏠</span> Trang Chủ
+                </NavLink>
+
+                <NavLink class="nav-item" href="khach-hang">
+                    <span class="icon">👥</span> Khách Hàng
+                </NavLink>
+
+                <NavLink class="nav-item" href="phong">
+                    <span class="icon">🛏️</span> Quản Lý Phòng
+                </NavLink>
+
+                <NavLink class="nav-item" href="dat-phong">
+                    <span class="icon">📋</span> Khách Đang Lưu Trú
+                </NavLink>
+            </nav>
+        </div>
+
+        <div class="content-body">
+            @Body
+        </div>
+    </div>
+</div>

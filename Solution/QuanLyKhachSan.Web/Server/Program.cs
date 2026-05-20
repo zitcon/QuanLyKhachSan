@@ -50,6 +50,7 @@ catch (Exception ex)
 
 // ─── Đăng ký services ──────────────────────────────────────────────────────────
 builder.Services.AddSingleton<IAppBuilder>(appBuilder);
+builder.Services.AddDetection();
 builder.Services.AddControllersWithViews().AddNewtonsoftJson();
 builder.Services.AddRazorPages();
 builder.Services.AddResponseCompression();
