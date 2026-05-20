@@ -7,24 +7,23 @@
 #endregion
 
 using Microsoft.AspNetCore.Mvc;
-using QuanLyKhachSan.Core.Providers;
+using QuanLyKhachSan.Server.Core.Builder;
+using QuanLyKhachSan.Server.Core.Config;
 using Vinahelp.NetCore.Logs;
 
 namespace QuanLyKhachSan.Server.Controllers.Api
 {
-    /// <summary>
-    /// Base controller cho tất cả API Controllers của QuanLyKhachSan.
-    /// Inject ProviderFactory và WriteLog trực tiếp qua DI.
-    /// </summary>
     public class BaseApiController : ControllerBase
     {
-        public ProviderFactory Providers { get; set; }
-        public WriteLog        Log       { get; set; }
+        public IAppBuilder Builder { get; set; }
+        public AppKhachSanConfig AppConfig { get; set; }
+        public WriteLog Log { get; set; }
 
-        public BaseApiController(ProviderFactory providers, WriteLog log)
+        public BaseApiController(IAppBuilder appBuilder)
         {
-            Providers = providers;
-            Log       = log;
+            Builder   = appBuilder;
+            Log       = appBuilder.Log;
+            AppConfig = appBuilder.AppConfig;
         }
     }
 }

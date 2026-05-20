@@ -1,7 +1,7 @@
 {
   "entryAssembly": "QuanLyKhachSan.Client",
   "resources": {
-    "hash": "sha256-3H4aLXsnZnlL53P0VYDZ6uh41dlX/vPctXSezUmTl9g=",
+    "hash": "sha256-sygtOWQ0+magduePfWPvZMXXEJ8GUbmZVNa4Be1wS3o=",
     "runtime": {
       "dotnet.js": "sha256-eaJTmow4t8eE7FZMZR5Ja41JMOefGCbIYDTdpclGsac=",
       "dotnet.timezones.blat": "sha256-gbATD5HDsHYtW8vdPYh9iSBY4O5CjvMeCSF5xXWF1xo=",
@@ -18,6 +18,8 @@
       "Microsoft.AspNetCore.Components.Web.dll": "sha256-5Z2kPLLeS3eLT//kPG98b/hXiTh5ZFcpnK9x8Bkatsc=",
       "Microsoft.AspNetCore.Components.WebAssembly.dll": "sha256-rQQ9IVvdqbty1BSWuhODtFyY/9DVVn5kwKtMflnML5g=",
       "Microsoft.AspNetCore.Metadata.dll": "sha256-Ab8+20scN9+XL1vhvR5cx/NX8cPdFIye5SW45NK6tm0=",
+      "Microsoft.Extensions.Caching.Abstractions.dll": "sha256-tiD1Xg/wcoUkJVBDtLfs5EiB1IwSUm0d/lPffRVbKOc=",
+      "Microsoft.Extensions.Caching.Memory.dll": "sha256-xNEDLuTrpWv6Lq76qNCi/PYwN6Ev6cjFAzNQPsAKMfg=",
       "Microsoft.Extensions.Configuration.dll": "sha256-PqQvp77oZ4+uuy2ElXk8AU9I6RfZSf18UGTrd4rulOo=",
       "Microsoft.Extensions.Configuration.Abstractions.dll": "sha256-CnS3b9EMFQmETBUVEgtcron4DBsfFdcVt3zfCP6Uflg=",
       "Microsoft.Extensions.Configuration.Binder.dll": "sha256-7GY9+7Cm0Z8DJ+JCFwgCx9OfFtUvXlFHaaLlBYmXfIE=",
@@ -37,7 +39,6 @@
       "Microsoft.JSInterop.WebAssembly.dll": "sha256-EZQhbpEJjf0rGpPFpJek1umJ2lC1RRAYewbxTp/nyek=",
       "Newtonsoft.Json.dll": "sha256-IsZJ91/OW+fHzNqIgEc7Y072ns8z9dGritiSyvR9Wgc=",
       "System.IO.Pipelines.dll": "sha256-P/MqD0fCBd5bgTM16JC1QC/Zz7s+CwViyzmDFkBG4/c=",
-      "Vinahelp.NetCore.Logs.dll": "sha256-LxxCBFPon8XjMOrIT0MoK3CJbU7jtN/DiJIEGogoPyw=",
       "Microsoft.CSharp.dll": "sha256-6V4GfO5zHzzbEf480NtrHxZo3KX5ZAFCJUG6sEqKTp8=",
       "Microsoft.VisualBasic.Core.dll": "sha256-3ypmvZcaGs6rLStwq7m4D+pVXoLIhws2VMHGiwlhlJs=",
       "Microsoft.VisualBasic.dll": "sha256-Fi846vtrxGsCYCvXfN7sJepzN6W723M0ArHv8gszLKM=",
@@ -206,12 +207,24 @@
       "mscorlib.dll": "sha256-HYyp9hO+GKFyupcEiY1PxtBBXbHzefsO3Q8RiQTaNCA=",
       "netstandard.dll": "sha256-N5CcC3sLzGBesbmeJAp5bwxABN9u7SwkIO5qfFjzoik=",
       "System.Private.CoreLib.dll": "sha256-bJS1DJmhjP7PvegYG+Z8O9EDtRY78HKinA3LUMVLlSQ=",
-      "QuanLyKhachSan.Shared.dll": "sha256-evptBxCn6OwM22vWiB67+te16eIwnFtjSV/4Z6KsAeU=",
-      "QuanLyKhachSan.Client.dll": "sha256-o+kOl/bXGcoTXCX5+/W0SfMnKmdAaNbc3iZLzUg1md4="
+      "QuanLyKhachSan.Shared.dll": "sha256-vldgQLLQzNkZ+Fm9KsIc4qJKkZ4Q303rXDQWob6wETg=",
+      "QuanLyKhachSan.Types.dll": "sha256-Je22UZ8N+i70Va4g8jpjQqoQ3ARd4i+xzz4jnA6SGCs=",
+      "Vinahelp.Common.Blazor.Client.dll": "sha256-dfptWv62u3RpxsjJGxYgpmjMCXiFKLWhBvZJC/zKSkI=",
+      "Vinahelp.Common.dll": "sha256-zDrLqwOhQD6zxpBjml/4MKfbYx20rz3zl/WUBHNKpa0=",
+      "Vinahelp.Common.Shared.dll": "sha256-5hN2NbY6PT+ojBNinltHnfKC8u2aMlWfxNelJih5IEc=",
+      "Vinahelp.NetCore.Logs.dll": "sha256-CyB6sQHlJJEMFRWB1fL0gjeN/Z7CMd+cxk12hOLBlok=",
+      "Common.TypeConverters.dll": "sha256-jVVjtypPKSduMsVKL6GkjV/asyQpzxJBcHmz7l6U84c=",
+      "QuanLyKhachSan.Client.dll": "sha256-P/dM7uiBW/AqbDe3f/WYGl+nDZp1vkfmvvGIE7p0xDw="
     },
     "pdb": {
-      "QuanLyKhachSan.Shared.pdb": "sha256-rSuie96MnDPKzZ1Qmra8KOgKsXnoOWUFO0gkvFnjElU=",
-      "QuanLyKhachSan.Client.pdb": "sha256-6TYOzdpQVkkmMS+cS3WuJW1+1J4YdtLwKMs5VJlbyQM="
+      "QuanLyKhachSan.Shared.pdb": "sha256-e2+UjN9vtRYrztjpcm9c0scisi1pPa/c3O0qfWRzlqs=",
+      "Vinahelp.NetCore.Logs.pdb": "sha256-QKQMKCPRi46v1hkTP01cOI77d12vs+AgAe6H9f38fmU=",
+      "Vinahelp.Common.Shared.pdb": "sha256-hJLWs5XeB+uDrE/96Bsv76Nv5FjP3ad5sZUp4g87ESA=",
+      "Vinahelp.Common.Blazor.Client.pdb": "sha256-A40aa/Trrji7DOMpm9XLzhxtabINfwok8cSjZwBTNLM=",
+      "Vinahelp.Common.pdb": "sha256-/DRqpDCPBHTrUgON+if92Va2ZJjKnp0wqfjMGAFipbU=",
+      "QuanLyKhachSan.Types.pdb": "sha256-Tgk0RGb+8mkBwKkoO735yhZBGQHVoYhUqn9isMkMpCw=",
+      "Common.TypeConverters.pdb": "sha256-sgVWk5hnLm5BeDHGEXmOJh5kgFPLLIWaTc6Kj7EQzI8=",
+      "QuanLyKhachSan.Client.pdb": "sha256-WFn0H7+ts5RfHGrFvv/cfUfir3JZP4XGoWl6eTBA/28="
     },
     "runtimeAssets": {
       "dotnet.wasm": {

@@ -127,6 +127,48 @@
           }
         }
       },
+      "Microsoft.Extensions.Caching.Abstractions/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Caching.Memory/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "7.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "7.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "7.0.0",
+          "Microsoft.Extensions.Options": "7.0.0",
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Memory.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Memory.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
       "Microsoft.Extensions.Configuration/7.0.0": {
         "type": "package",
         "dependencies": {
@@ -536,29 +578,84 @@
           "buildTransitive/net6.0/System.Text.Json.targets": {}
         }
       },
-      "Vinahelp.NetCore.Logs/1.0.3": {
-        "type": "package",
+      "QuanLyKhachSan.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.3",
+          "QuanLyKhachSan.Types": "1.0.0",
+          "Vinahelp.Common.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+        }
+      },
+      "QuanLyKhachSan.Types/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "compile": {
+          "bin/placeholder/QuanLyKhachSan.Types.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/QuanLyKhachSan.Types.dll": {}
+        }
+      },
+      "Vinahelp.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Memory": "7.0.0",
+          "Vinahelp.NetCore.Logs": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Vinahelp.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Vinahelp.Common.dll": {}
+        }
+      },
+      "Vinahelp.Common.Blazor.Client/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.Components.WebAssembly": "7.0.19",
+          "Vinahelp.Common.Shared": "1.0.0",
+          "Vinahelp.NetCore.Logs": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Vinahelp.Common.Blazor.Client.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Vinahelp.Common.Blazor.Client.dll": {}
+        }
+      },
+      "Vinahelp.Common.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3"
         },
         "compile": {
-          "lib/netstandard2.0/Vinahelp.NetCore.Logs.dll": {}
+          "bin/placeholder/Vinahelp.Common.Shared.dll": {}
         },
         "runtime": {
-          "lib/netstandard2.0/Vinahelp.NetCore.Logs.dll": {}
+          "bin/placeholder/Vinahelp.Common.Shared.dll": {}
         }
       },
-      "QuanLyKhachSan.Shared/1.0.0": {
+      "Vinahelp.NetCore.Logs/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v7.0",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3"
         },
         "compile": {
-          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+          "bin/placeholder/Vinahelp.NetCore.Logs.dll": {}
         },
         "runtime": {
-          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+          "bin/placeholder/Vinahelp.NetCore.Logs.dll": {}
         }
       }
     },
@@ -686,6 +783,48 @@
           "lib/net7.0/Microsoft.AspNetCore.Metadata.dll": {
             "related": ".xml"
           }
+        }
+      },
+      "Microsoft.Extensions.Caching.Abstractions/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Caching.Memory/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "7.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "7.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "7.0.0",
+          "Microsoft.Extensions.Options": "7.0.0",
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Memory.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Caching.Memory.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
         }
       },
       "Microsoft.Extensions.Configuration/7.0.0": {
@@ -1091,29 +1230,84 @@
           "buildTransitive/net6.0/System.Text.Json.targets": {}
         }
       },
-      "Vinahelp.NetCore.Logs/1.0.3": {
-        "type": "package",
+      "QuanLyKhachSan.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.3",
+          "QuanLyKhachSan.Types": "1.0.0",
+          "Vinahelp.Common.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+        }
+      },
+      "QuanLyKhachSan.Types/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "compile": {
+          "bin/placeholder/QuanLyKhachSan.Types.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/QuanLyKhachSan.Types.dll": {}
+        }
+      },
+      "Vinahelp.Common/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Memory": "7.0.0",
+          "Vinahelp.NetCore.Logs": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Vinahelp.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Vinahelp.Common.dll": {}
+        }
+      },
+      "Vinahelp.Common.Blazor.Client/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v7.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.Components.WebAssembly": "7.0.19",
+          "Vinahelp.Common.Shared": "1.0.0",
+          "Vinahelp.NetCore.Logs": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Vinahelp.Common.Blazor.Client.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Vinahelp.Common.Blazor.Client.dll": {}
+        }
+      },
+      "Vinahelp.Common.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3"
         },
         "compile": {
-          "lib/netstandard2.0/Vinahelp.NetCore.Logs.dll": {}
+          "bin/placeholder/Vinahelp.Common.Shared.dll": {}
         },
         "runtime": {
-          "lib/netstandard2.0/Vinahelp.NetCore.Logs.dll": {}
+          "bin/placeholder/Vinahelp.Common.Shared.dll": {}
         }
       },
-      "QuanLyKhachSan.Shared/1.0.0": {
+      "Vinahelp.NetCore.Logs/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v7.0",
         "dependencies": {
           "Newtonsoft.Json": "13.0.3"
         },
         "compile": {
-          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+          "bin/placeholder/Vinahelp.NetCore.Logs.dll": {}
         },
         "runtime": {
-          "bin/placeholder/QuanLyKhachSan.Shared.dll": {}
+          "bin/placeholder/Vinahelp.NetCore.Logs.dll": {}
         }
       }
     }
@@ -1397,6 +1591,60 @@
         "lib/netstandard2.0/Microsoft.AspNetCore.Metadata.xml",
         "microsoft.aspnetcore.metadata.7.0.19.nupkg.sha512",
         "microsoft.aspnetcore.metadata.nuspec"
+      ]
+    },
+    "Microsoft.Extensions.Caching.Abstractions/7.0.0": {
+      "sha512": "IeimUd0TNbhB4ded3AbgBLQv2SnsiVugDyGV1MvspQFVlA07nDC7Zul7kcwH5jWN3JiTcp/ySE83AIJo8yfKjg==",
+      "type": "package",
+      "path": "microsoft.extensions.caching.abstractions/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.Caching.Abstractions.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Caching.Abstractions.targets",
+        "lib/net462/Microsoft.Extensions.Caching.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.Caching.Abstractions.xml",
+        "lib/net6.0/Microsoft.Extensions.Caching.Abstractions.dll",
+        "lib/net6.0/Microsoft.Extensions.Caching.Abstractions.xml",
+        "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.dll",
+        "lib/net7.0/Microsoft.Extensions.Caching.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Caching.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Caching.Abstractions.xml",
+        "microsoft.extensions.caching.abstractions.7.0.0.nupkg.sha512",
+        "microsoft.extensions.caching.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Caching.Memory/7.0.0": {
+      "sha512": "xpidBs2KCE2gw1JrD0quHE72kvCaI3xFql5/Peb2GRtUuZX+dYPoK/NTdVMiM67Svym0M0Df9A3xyU0FbMQhHw==",
+      "type": "package",
+      "path": "microsoft.extensions.caching.memory/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.Caching.Memory.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Caching.Memory.targets",
+        "lib/net462/Microsoft.Extensions.Caching.Memory.dll",
+        "lib/net462/Microsoft.Extensions.Caching.Memory.xml",
+        "lib/net6.0/Microsoft.Extensions.Caching.Memory.dll",
+        "lib/net6.0/Microsoft.Extensions.Caching.Memory.xml",
+        "lib/net7.0/Microsoft.Extensions.Caching.Memory.dll",
+        "lib/net7.0/Microsoft.Extensions.Caching.Memory.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Caching.Memory.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Caching.Memory.xml",
+        "microsoft.extensions.caching.memory.7.0.0.nupkg.sha512",
+        "microsoft.extensions.caching.memory.nuspec",
+        "useSharedDesignerContext.txt"
       ]
     },
     "Microsoft.Extensions.Configuration/7.0.0": {
@@ -2134,22 +2382,35 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Vinahelp.NetCore.Logs/1.0.3": {
-      "sha512": "FFYdUymuGtgHOZ7Z74KXpaGhsl6NLenqVWMMdUXdo9SRIFAXm2FDgv7W3EA1zLRyBsongkPrJ1DNnqe6QFKpEg==",
-      "type": "package",
-      "path": "vinahelp.netcore.logs/1.0.3",
-      "files": [
-        ".nupkg.metadata",
-        "lib/netstandard2.0/Vinahelp.NetCore.Logs.dll",
-        "readme.md",
-        "vinahelp.netcore.logs.1.0.3.nupkg.sha512",
-        "vinahelp.netcore.logs.nuspec"
-      ]
-    },
     "QuanLyKhachSan.Shared/1.0.0": {
       "type": "project",
       "path": "../Shared/QuanLyKhachSan.Shared.csproj",
       "msbuildProject": "../Shared/QuanLyKhachSan.Shared.csproj"
+    },
+    "QuanLyKhachSan.Types/1.0.0": {
+      "type": "project",
+      "path": "../../QuanLyKhachSan.Types/QuanLyKhachSan.Types.csproj",
+      "msbuildProject": "../../QuanLyKhachSan.Types/QuanLyKhachSan.Types.csproj"
+    },
+    "Vinahelp.Common/1.0.0": {
+      "type": "project",
+      "path": "../../Vinahelp.Common/Vinahelp.Common.csproj",
+      "msbuildProject": "../../Vinahelp.Common/Vinahelp.Common.csproj"
+    },
+    "Vinahelp.Common.Blazor.Client/1.0.0": {
+      "type": "project",
+      "path": "../../Vinahelp.Common.Blazor.Client/Vinahelp.Common.Blazor.Client.csproj",
+      "msbuildProject": "../../Vinahelp.Common.Blazor.Client/Vinahelp.Common.Blazor.Client.csproj"
+    },
+    "Vinahelp.Common.Shared/1.0.0": {
+      "type": "project",
+      "path": "../../Vinahelp.Common.Shared/Vinahelp.Common.Shared.csproj",
+      "msbuildProject": "../../Vinahelp.Common.Shared/Vinahelp.Common.Shared.csproj"
+    },
+    "Vinahelp.NetCore.Logs/1.0.0": {
+      "type": "project",
+      "path": "../../Vinahelp.NetCore.Logs/Vinahelp.NetCore.Logs.csproj",
+      "msbuildProject": "../../Vinahelp.NetCore.Logs/Vinahelp.NetCore.Logs.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -2163,7 +2424,11 @@
       "Microsoft.NET.Sdk.WebAssembly.Pack >= 10.0.2",
       "Newtonsoft.Json >= 13.0.3",
       "QuanLyKhachSan.Shared >= 1.0.0",
-      "Vinahelp.NetCore.Logs >= 1.0.3"
+      "QuanLyKhachSan.Types >= 1.0.0",
+      "Vinahelp.Common >= 1.0.0",
+      "Vinahelp.Common.Blazor.Client >= 1.0.0",
+      "Vinahelp.Common.Shared >= 1.0.0",
+      "Vinahelp.NetCore.Logs >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -2202,8 +2467,23 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
+            "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\QuanLyKhachSan.Types\\QuanLyKhachSan.Types.csproj": {
+              "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\QuanLyKhachSan.Types\\QuanLyKhachSan.Types.csproj"
+            },
             "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\QuanLyKhachSan.Web\\Shared\\QuanLyKhachSan.Shared.csproj": {
               "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\QuanLyKhachSan.Web\\Shared\\QuanLyKhachSan.Shared.csproj"
+            },
+            "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common.Blazor.Client\\Vinahelp.Common.Blazor.Client.csproj": {
+              "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common.Blazor.Client\\Vinahelp.Common.Blazor.Client.csproj"
+            },
+            "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common.Shared\\Vinahelp.Common.Shared.csproj": {
+              "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common.Shared\\Vinahelp.Common.Shared.csproj"
+            },
+            "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common\\Vinahelp.Common.csproj": {
+              "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.Common\\Vinahelp.Common.csproj"
+            },
+            "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.NetCore.Logs\\Vinahelp.NetCore.Logs.csproj": {
+              "projectPath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\Vinahelp.NetCore.Logs\\Vinahelp.NetCore.Logs.csproj"
             }
           }
         }
@@ -2262,10 +2542,6 @@
           "Newtonsoft.Json": {
             "target": "Package",
             "version": "[13.0.3, )"
-          },
-          "Vinahelp.NetCore.Logs": {
-            "target": "Package",
-            "version": "[1.0.3, )"
           }
         },
         "imports": [

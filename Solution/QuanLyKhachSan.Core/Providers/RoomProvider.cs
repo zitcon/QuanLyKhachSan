@@ -93,5 +93,17 @@ namespace QuanLyKhachSan.Core.Providers
         }
 
         #endregion
+
+        #region Lookup
+
+        /// <summary>Lấy Room theo ID. Trả về null nếu không tìm thấy.</summary>
+        public Room GetById(int roomId)
+        {
+            var entity = new RoomEntity();
+            bool found = entity.FetchUsingPK(roomId);
+            return found ? new Room(Providers, entity) : null;
+        }
+
+        #endregion
     }
 }

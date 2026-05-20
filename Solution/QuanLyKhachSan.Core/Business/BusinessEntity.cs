@@ -12,8 +12,6 @@
 
 using System.ComponentModel;
 using QuanLyKhachSan.Core.Data.EntityClasses;
-using Vinahelp.Common;
-using Vinahelp.NetCore.Logs;
 
 namespace QuanLyKhachSan.Core.Business
 {
@@ -22,21 +20,21 @@ namespace QuanLyKhachSan.Core.Business
     /// Wraps an LLBLGen entity and delegates persistence operations to it.
     /// </summary>
     /// <typeparam name="E">The LLBLGen entity type (must inherit CommonEntityBase)</typeparam>
-    public abstract class BusinessEntity<E> : BusinessBase
+    public abstract class BusinessEntity<E>
         where E : CommonEntityBase
     {
         private readonly E _backingEntity;
 
         public E BackingEntity => _backingEntity;
 
-        protected BusinessEntity(E backingEntity) : base()
+        protected BusinessEntity(E backingEntity)
         {
             _backingEntity = backingEntity ?? throw new ArgumentNullException(nameof(backingEntity));
         }
 
-        public virtual new bool Save() => _backingEntity.Save();
-        public override bool IsDirty => _backingEntity.IsDirty;
-        public override bool IsNew   => _backingEntity.IsNew;
-        public override string Error => ((IDataErrorInfo)BackingEntity).Error;
+        public virtual bool Save()    => _backingEntity.Save();
+        public bool IsDirty           => _backingEntity.IsDirty;
+        public bool IsNew             => _backingEntity.IsNew;
+        public string Error           => ((IDataErrorInfo)BackingEntity).Error;
     }
 }

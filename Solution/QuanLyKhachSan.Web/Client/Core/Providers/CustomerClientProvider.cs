@@ -7,7 +7,6 @@
 #endregion
 
 using QuanLyKhachSan.Shared.Contracts.Records;
-using QuanLyKhachSan.Shared.Contracts.Requests.Common;
 using QuanLyKhachSan.Shared.Contracts.Requests.Customer;
 using QuanLyKhachSan.Shared.Contracts.Responses;
 using Vinahelp.NetCore.Logs;
@@ -15,83 +14,49 @@ using Vinahelp.NetCore.Logs;
 namespace QuanLyKhachSan.Client.Core.Providers
 {
     /// <summary>
-    /// Client Provider gọi API Customer từ Blazor WASM.
-    /// Sử dụng ProcessClientHelper để HTTP GET/POST đến Server.
+    /// Client Provider gọi API Khách hàng từ Blazor WASM.
     /// </summary>
     public class CustomerClientProvider : ProviderClientBase
     {
-        #region Constructor
+        public CustomerClientProvider(HttpClient http, WriteLog log) : base(http, log) { }
 
-        public CustomerClientProvider(HttpClient http, WriteLog log) : base(http, log)
-        {
-        }
-
-        #endregion
-
-
-        #region Methods
-
-        /// <summary>
-        /// Tìm kiếm khách hàng có phân trang.
-        /// GET api/customer/search?search-text=&amp;page=1&amp;page-size=20
-        /// </summary>
-        public async Task<ListResponse<CustomerRecord>> SearchAsync(
-            string searchText = "",
-            int    pageIndex  = 1,
-            int    pageSize   = 20)
+        /// <summary>Tìm kiếm khách hàng — GET api/khach-hang/danh-sach</summary>
+        public async Task<ListResponse<CustomerRecord>?> DanhSachAsync(
+            string searchText = "", int pageIndex = 1, int pageSize = 20)
         {
             try
             {
-                string apiCommand = $"api/customer/search?search-text={Uri.EscapeDataString(searchText ?? "")}&page={pageIndex}&page-size={pageSize}";
-                var process = new ProcessClientHelper<ListResponse<CustomerRecord>>(Http, apiCommand, Log);
+                string url = $"api/khach-hang/danh-sach?text={Uri.EscapeDataString(searchText ?? "")}&pageIndex={pageIndex}&pageSize={pageSize}";
+                var process = new ProcessClientHelper<ListResponse<CustomerRecord>>(Http, url, Log);
                 return await process.ExecuteGet();
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        /// <summary>
-        /// Thêm mới hoặc cập nhật khách hàng.
-        /// POST api/customer/save
-        /// </summary>
-        public async Task<ObjectResponse<CustomerRecord>> SaveAsync(SaveCustomerRequest request)
+        // Aliases backward-compatible
+        public Task<ListResponse<CustomerRecord>?> SearchAsync(string text = "", int page = 1, int size = 20) => DanhSachAsync(text, page, size);
+
+        /// <summary>Thêm mới hoặc cập nhật khách hàng — POST api/khach-hang/luu</summary>
+        public async Task<ResultResponse<CustomerRecord>?> LuuAsync(SaveCustomerRequest request)
         {
             try
             {
-                string apiCommand = "api/customer/save";
-                var process = new ProcessClientHelper<ObjectResponse<CustomerRecord>>(Http, apiCommand, Log);
+                var process = new ProcessClientHelper<ResultResponse<CustomerRecord>>(Http, "api/khach-hang/luu", Log);
                 return await process.ExecutePost(request);
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        /// <summary>
-        /// Xóa khách hàng.
-        /// POST api/customer/delete
-        /// </summary>
-        public async Task<ResultResponse> DeleteAsync(long customerId)
+        // Alias backward-compatible
+        public Task<ResultResponse<CustomerRecord>?> SaveAsync(SaveCustomerRequest request) => LuuAsync(request);
+
+        /// <summary>Xóa khách hàng (placeholder)</summary>
+        public async Task<ResultResponse?> DeleteAsync(long customerId)
         {
-            try
-            {
-                var request   = new DeleteItemRequest { ItemId = customerId };
-                string apiCommand = "api/customer/delete";
-                var process = new ProcessClientHelper<ResultResponse>(Http, apiCommand, Log);
-                return await process.ExecutePost(request);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
-            return null;
+            await Task.CompletedTask;
+            return new ResultResponse { Success = false, Message = "Chức năng xóa khách hàng chưa được hỗ trợ." };
         }
-
-        #endregion
     }
 }

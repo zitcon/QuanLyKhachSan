@@ -17,4 +17,13 @@ namespace QuanLyKhachSan.Shared.Contracts.Responses
         public string  Message   { get; set; } = string.Empty;
         public int     ErrorCode { get; set; } = 0;
     }
+
+    /// <summary>
+    /// Kết quả trả về kèm object data.
+    /// </summary>
+    public class ResultResponse<T>
+    {
+        public ResultResponse Result { get; set; } = new();
+        public T?             Object { get; set; }
+    }
 }

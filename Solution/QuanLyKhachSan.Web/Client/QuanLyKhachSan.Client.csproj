@@ -13,11 +13,16 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="7.0.19" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Vinahelp.NetCore.Logs" Version="1.0.3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Shared\QuanLyKhachSan.Shared.csproj" />
+    <!-- Thay NuGet Vinahelp.NetCore.Logs bằng ProjectReference từ source GCS -->
+    <ProjectReference Include="..\..\Vinahelp.NetCore.Logs\Vinahelp.NetCore.Logs.csproj" />
+    <ProjectReference Include="..\..\Vinahelp.Common.Shared\Vinahelp.Common.Shared.csproj" />
+    <ProjectReference Include="..\..\Vinahelp.Common.Blazor.Client\Vinahelp.Common.Blazor.Client.csproj" />
+    <ProjectReference Include="..\..\Vinahelp.Common\Vinahelp.Common.csproj" />
+    <ProjectReference Include="..\..\QuanLyKhachSan.Types\QuanLyKhachSan.Types.csproj" />
   </ItemGroup>
 
   <ItemGroup>

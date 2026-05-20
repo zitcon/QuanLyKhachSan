@@ -10,7 +10,6 @@
 //
 #endregion
 
-using Vinahelp.Common;
 using Vinahelp.Common.Configuration;
 using Vinahelp.NetCore.Logs;
 

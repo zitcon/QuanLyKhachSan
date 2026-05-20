@@ -7,95 +7,47 @@
 #endregion
 
 using Microsoft.AspNetCore.Mvc;
-using QuanLyKhachSan.Core.Providers;
 using QuanLyKhachSan.Server.Commands.Api;
-using QuanLyKhachSan.Shared.Contracts.Records;
-using QuanLyKhachSan.Shared.Contracts.Requests.Common;
+using QuanLyKhachSan.Server.Core.Builder;
 using QuanLyKhachSan.Shared.Contracts.Requests.Room;
-using QuanLyKhachSan.Shared.Contracts.Responses;
 using Vinahelp.NetCore.Logs;
 
 namespace QuanLyKhachSan.Server.Controllers.Api
 {
     [ApiController]
-    [Route("api/room")]
+    [Route("api/phong")]
     public class RoomController : BaseApiController
     {
-        public RoomController(ProviderFactory providers, WriteLog log)
-            : base(providers, log)
-        {
-        }
+        public RoomController(IAppBuilder appBuilder) : base(appBuilder) { }
 
-
-        /// <summary>
-        /// GET api/room/list
-        /// Lấy toàn bộ danh sách phòng.
-        /// </summary>
-        [HttpGet]
-        [Route("list")]
-        public ListResponse<RoomRecord> List()
+        [HttpGet("danh-sach")]
+        public IActionResult DanhSachPhong()
         {
-            var response = new ListResponse<RoomRecord>();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Room.List();
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Room.DanhSachPhong());
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(RoomController), ex, LogType.ERROR);
-                response.Result.Success = false;
-                response.Result.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
         }
 
-
-        /// <summary>
-        /// POST api/room/save
-        /// Thêm mới (RoomId=0) hoặc cập nhật (RoomId>0) phòng.
-        /// </summary>
-        [HttpPost]
-        [Route("save")]
-        public ObjectResponse<RoomRecord> Save([FromBody] SaveRoomRequest request)
+        [HttpPost("luu")]
+        public IActionResult LuuPhong([FromBody] SaveRoomRequest request)
         {
-            var response = new ObjectResponse<RoomRecord>();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Room.Save(request);
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Room.LuuPhong(request));
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(RoomController), ex, LogType.ERROR);
-                response.Result.Success = false;
-                response.Result.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
-        }
-
-
-        /// <summary>
-        /// POST api/room/delete
-        /// Xóa phòng theo ItemId.
-        /// </summary>
-        [HttpPost]
-        [Route("delete")]
-        public ResultResponse Delete([FromBody] DeleteItemRequest request)
-        {
-            var response = new ResultResponse();
-            try
-            {
-                var command = new ApiCommandFactory(this);
-                response = command.Room.Delete(request);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(nameof(RoomController), ex, LogType.ERROR);
-                response.Success = false;
-                response.Message = ex.Message;
-            }
-            return response;
         }
     }
 }

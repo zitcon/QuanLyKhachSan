@@ -1,0 +1,13 @@
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\bin\Debug\net7.0\Vinahelp.NetCore.Logs.deps.json
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\bin\Debug\net7.0\Vinahelp.NetCore.Logs.dll
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\bin\Debug\net7.0\Vinahelp.NetCore.Logs.pdb
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.csproj.AssemblyReference.cache
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.GeneratedMSBuildEditorConfig.editorconfig
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.AssemblyInfoInputs.cache
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.AssemblyInfo.cs
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.csproj.CoreCompileInputs.cache
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.sourcelink.json
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.dll
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\refint\Vinahelp.NetCore.Logs.dll
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\Vinahelp.NetCore.Logs.pdb
+d:\AnBinh\SourceCode\Vinahelp\NguyenKhanh\QuanLyKhachSan\Solution\Vinahelp.NetCore.Logs\obj\Debug\net7.0\ref\Vinahelp.NetCore.Logs.dll

@@ -7,118 +7,77 @@
 #endregion
 
 using Microsoft.AspNetCore.Mvc;
-using QuanLyKhachSan.Core.Providers;
 using QuanLyKhachSan.Server.Commands.Api;
-using QuanLyKhachSan.Shared.Contracts.Records;
+using QuanLyKhachSan.Server.Core.Builder;
 using QuanLyKhachSan.Shared.Contracts.Requests.Booking;
-using QuanLyKhachSan.Shared.Contracts.Responses;
 using Vinahelp.NetCore.Logs;
 
 namespace QuanLyKhachSan.Server.Controllers.Api
 {
     [ApiController]
-    [Route("api/booking")]
+    [Route("api/dat-phong")]
     public class BookingController : BaseApiController
     {
-        public BookingController(ProviderFactory providers, WriteLog log)
-            : base(providers, log)
-        {
-        }
+        public BookingController(IAppBuilder appBuilder) : base(appBuilder) { }
 
-
-        /// <summary>
-        /// GET api/booking/list
-        /// Lấy danh sách các booking đang hoạt động.
-        /// </summary>
-        [HttpGet]
-        [Route("list")]
-        public ListResponse<BookingRecord> List()
+        [HttpGet("danh-sach")]
+        public IActionResult DanhSachDatPhong()
         {
-            var response = new ListResponse<BookingRecord>();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Booking.List();
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Booking.DanhSachDatPhong());
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(BookingController), ex, LogType.ERROR);
-                response.Result.Success = false;
-                response.Result.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
         }
 
-
-        /// <summary>
-        /// POST api/booking/book
-        /// Đặt phòng cho một khách hàng.
-        /// </summary>
-        [HttpPost]
-        [Route("book")]
-        public ObjectResponse<BookingRecord> BookRoom([FromBody] BookRoomRequest request)
+        [HttpPost("dat-phong")]
+        public IActionResult DatPhong([FromBody] BookRoomRequest request)
         {
-            var response = new ObjectResponse<BookingRecord>();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Booking.BookRoom(request);
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Booking.DatPhong(request));
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(BookingController), ex, LogType.ERROR);
-                response.Result.Success = false;
-                response.Result.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
         }
 
-
-        /// <summary>
-        /// POST api/booking/merge
-        /// Gộp phòng: chuyển khách từ phòng nguồn sang phòng đích.
-        /// </summary>
-        [HttpPost]
-        [Route("merge")]
-        public ResultResponse MergeRoom([FromBody] MergeRoomRequest request)
+        [HttpPost("gop-phong")]
+        public IActionResult GopPhong([FromBody] MergeRoomRequest request)
         {
-            var response = new ResultResponse();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Booking.MergeRoom(request);
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Booking.GopPhong(request.SourceRoomId, request.TargetRoomId));
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(BookingController), ex, LogType.ERROR);
-                response.Success = false;
-                response.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
         }
 
-
-        /// <summary>
-        /// POST api/booking/split
-        /// Tách phòng: chuyển một booking sang phòng mới.
-        /// </summary>
-        [HttpPost]
-        [Route("split")]
-        public ObjectResponse<BookingRecord> SplitRoom([FromBody] SplitRoomRequest request)
+        [HttpPost("tach-phong")]
+        public IActionResult TachPhong([FromBody] SplitRoomRequest request)
         {
-            var response = new ObjectResponse<BookingRecord>();
             try
             {
-                var command = new ApiCommandFactory(this);
-                response = command.Booking.SplitRoom(request);
+                var cmd = new ApiCommandFactory(this);
+                return Ok(cmd.Booking.TachPhong(request.BookingId, request.NewRoomId));
             }
             catch (Exception ex)
             {
-                Log.Error(nameof(BookingController), ex, LogType.ERROR);
-                response.Result.Success = false;
-                response.Result.Message = ex.Message;
+                Log.Error(HttpContext.Request.Path, ex, LogType.ERROR);
+                return StatusCode(500, ex.Message);
             }
-            return response;
         }
     }
 }

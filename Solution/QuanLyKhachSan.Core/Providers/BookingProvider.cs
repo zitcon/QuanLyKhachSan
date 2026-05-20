@@ -205,5 +205,29 @@ namespace QuanLyKhachSan.Core.Providers
         }
 
         #endregion
+
+        #region Public Lookup
+
+        /// <summary>Lấy toàn bộ danh sách Booking (không phân trang).</summary>
+        public BookingCollection GetAll(bool readOnly)
+        {
+            var col = new BookingCollection();
+            if (readOnly)
+            {
+                using (var tran = new Transaction(IsolationLevel.ReadUncommitted, TransactionName))
+                {
+                    col.Transaction = tran;
+                    col.GetMulti(null);
+                    col.Transaction = null;
+                }
+            }
+            else
+            {
+                col.GetMulti(null);
+            }
+            return col;
+        }
+
+        #endregion
     }
 }

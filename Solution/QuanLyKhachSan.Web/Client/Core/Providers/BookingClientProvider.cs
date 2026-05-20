@@ -14,97 +14,70 @@ using Vinahelp.NetCore.Logs;
 namespace QuanLyKhachSan.Client.Core.Providers
 {
     /// <summary>
-    /// Client Provider gọi API Booking từ Blazor WASM.
+    /// Client Provider gọi API Đặt phòng từ Blazor WASM.
     /// </summary>
     public class BookingClientProvider : ProviderClientBase
     {
-        #region Constructor
+        public BookingClientProvider(HttpClient http, WriteLog log) : base(http, log) { }
 
-        public BookingClientProvider(HttpClient http, WriteLog log) : base(http, log)
-        {
-        }
-
-        #endregion
-
-
-        #region Methods
-
-        /// <summary>
-        /// Lấy danh sách các booking đang hoạt động.
-        /// GET api/booking/list
-        /// </summary>
-        public async Task<ListResponse<BookingRecord>> ListAsync()
+        /// <summary>Lấy danh sách đặt phòng — GET api/dat-phong/danh-sach</summary>
+        public async Task<ListResponse<BookingRecord>?> DanhSachAsync()
         {
             try
             {
-                string apiCommand = "api/booking/list";
-                var process = new ProcessClientHelper<ListResponse<BookingRecord>>(Http, apiCommand, Log);
+                var process = new ProcessClientHelper<ListResponse<BookingRecord>>(Http, "api/dat-phong/danh-sach", Log);
                 return await process.ExecuteGet();
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        /// <summary>
-        /// Đặt phòng cho một khách hàng.
-        /// POST api/booking/book
-        /// </summary>
-        public async Task<ObjectResponse<BookingRecord>> BookRoomAsync(BookRoomRequest request)
+        // Alias backward-compatible
+        public Task<ListResponse<BookingRecord>?> ListAsync() => DanhSachAsync();
+
+        /// <summary>Đặt phòng — POST api/dat-phong/dat-phong</summary>
+        public async Task<ResultResponse<BookingRecord>?> DatPhongAsync(BookRoomRequest request)
         {
             try
             {
-                string apiCommand = "api/booking/book";
-                var process = new ProcessClientHelper<ObjectResponse<BookingRecord>>(Http, apiCommand, Log);
+                var process = new ProcessClientHelper<ResultResponse<BookingRecord>>(Http, "api/dat-phong/dat-phong", Log);
                 return await process.ExecutePost(request);
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        /// <summary>
-        /// Gộp phòng.
-        /// POST api/booking/merge
-        /// </summary>
-        public async Task<ResultResponse> MergeRoomAsync(MergeRoomRequest request)
+        // Alias backward-compatible
+        public Task<ResultResponse<BookingRecord>?> BookRoomAsync(BookRoomRequest request) => DatPhongAsync(request);
+
+        /// <summary>Gộp phòng — POST api/dat-phong/gop-phong</summary>
+        public async Task<ResultResponse?> GopPhongAsync(MergeRoomRequest request)
         {
             try
             {
-                string apiCommand = "api/booking/merge";
-                var process = new ProcessClientHelper<ResultResponse>(Http, apiCommand, Log);
+                var process = new ProcessClientHelper<ResultResponse>(Http, "api/dat-phong/gop-phong", Log);
                 return await process.ExecutePost(request);
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        /// <summary>
-        /// Tách phòng.
-        /// POST api/booking/split
-        /// </summary>
-        public async Task<ObjectResponse<BookingRecord>> SplitRoomAsync(SplitRoomRequest request)
+        // Alias backward-compatible
+        public Task<ResultResponse?> MergeRoomAsync(MergeRoomRequest request) => GopPhongAsync(request);
+
+        /// <summary>Tách phòng — POST api/dat-phong/tach-phong</summary>
+        public async Task<ResultResponse<BookingRecord>?> TachPhongAsync(SplitRoomRequest request)
         {
             try
             {
-                string apiCommand = "api/booking/split";
-                var process = new ProcessClientHelper<ObjectResponse<BookingRecord>>(Http, apiCommand, Log);
+                var process = new ProcessClientHelper<ResultResponse<BookingRecord>>(Http, "api/dat-phong/tach-phong", Log);
                 return await process.ExecutePost(request);
             }
-            catch (Exception ex)
-            {
-                Log.Error(GetType().FullName, ex, LogType.ERROR);
-            }
+            catch (Exception ex) { Log.Error(GetType().FullName!, ex, LogType.ERROR); }
             return null;
         }
 
-        #endregion
+        // Alias backward-compatible
+        public Task<ResultResponse<BookingRecord>?> SplitRoomAsync(SplitRoomRequest request) => TachPhongAsync(request);
     }
 }

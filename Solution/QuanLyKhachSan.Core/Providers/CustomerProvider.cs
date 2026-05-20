@@ -1,4 +1,4 @@
-﻿#region Copyright Vinahelp 2010-2024
+#region Copyright Vinahelp 2010-2024
 //
 // All rights are reserved. Reproduction in whole or in part, in any 
 // form or by any means, electronic, mechanical or otherwise, is    
@@ -113,6 +113,18 @@ namespace QuanLyKhachSan.Core.Providers
             }
 
             return collection;
+        }
+
+        #endregion
+
+        #region Lookup
+
+        /// <summary>Lấy Customer theo ID. Trả về null nếu không tìm thấy.</summary>
+        public Customer GetById(long customerId)
+        {
+            var entity = new CustomerEntity();
+            bool found = entity.FetchUsingPK(customerId);
+            return found ? new Customer(Providers, entity) : null;
         }
 
         #endregion

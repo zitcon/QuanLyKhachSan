@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "8FljRPOpy4c=",
+  "dgSpecHash": "dul/5lxBPco=",
   "success": true,
   "projectFilePath": "D:\\AnBinh\\SourceCode\\Vinahelp\\NguyenKhanh\\QuanLyKhachSan\\Solution\\QuanLyKhachSan.Web\\Client\\QuanLyKhachSan.Client.csproj",
   "expectedPackageFiles": [
@@ -13,6 +13,8 @@
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly\\7.0.19\\microsoft.aspnetcore.components.webassembly.7.0.19.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.devserver\\7.0.19\\microsoft.aspnetcore.components.webassembly.devserver.7.0.19.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.aspnetcore.metadata\\7.0.19\\microsoft.aspnetcore.metadata.7.0.19.nupkg.sha512",
+    "C:\\Users\\OS\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\7.0.0\\microsoft.extensions.caching.abstractions.7.0.0.nupkg.sha512",
+    "C:\\Users\\OS\\.nuget\\packages\\microsoft.extensions.caching.memory\\7.0.0\\microsoft.extensions.caching.memory.7.0.0.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.extensions.configuration\\7.0.0\\microsoft.extensions.configuration.7.0.0.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\7.0.0\\microsoft.extensions.configuration.abstractions.7.0.0.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\microsoft.extensions.configuration.binder\\7.0.4\\microsoft.extensions.configuration.binder.7.0.4.nupkg.sha512",
@@ -37,7 +39,7 @@
     "C:\\Users\\OS\\.nuget\\packages\\system.io.pipelines\\7.0.0\\system.io.pipelines.7.0.0.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\system.text.encodings.web\\7.0.0\\system.text.encodings.web.7.0.0.nupkg.sha512",
     "C:\\Users\\OS\\.nuget\\packages\\system.text.json\\7.0.0\\system.text.json.7.0.0.nupkg.sha512",
-    "C:\\Users\\OS\\.nuget\\packages\\vinahelp.netcore.logs\\1.0.3\\vinahelp.netcore.logs.1.0.3.nupkg.sha512"
+    "C:\\Users\\OS\\.nuget\\packages\\vinahelp.netcore.logs\\1.0.0\\vinahelp.netcore.logs.1.0.0.nupkg.sha512"
   ],
   "logs": [
     {
