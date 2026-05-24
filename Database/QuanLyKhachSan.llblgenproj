@@ -329,7 +329,7 @@
   <CodeGenerationCyclePreferences>
     <OutputType Value="3">
       <LastUsedPreferences>
-        <DestinationRootFolder Value="..\Solution\Core\Data\Generated" />
+        <DestinationRootFolder Value="..\Solution\QuanLyKhachSan.Core\Data\Generated" />
         <FrameworkName Value="LLBLGen Pro Runtime Framework" />
         <LanguageName Value="C#" />
         <PlatformName Value=".NET 7" />
@@ -435,9 +435,9 @@
         <Sequence Name="@@IDENTITY" />
       </SystemSequences>
       <Catalogs>
-        <Catalog Name="QuanLyKhachSanChange" SyncSource="2">
+        <Catalog Name="QuanLyKhachSanChange">
           <Schemas>
-            <Schema Name="dbo" SyncSource="2" LastSyncWithDatabase="2026-05-10T08:24:51.2332801Z">
+            <Schema Name="dbo" SyncSource="2" LastSyncWithDatabase="2026-05-24T03:38:09.9680923Z">
               <Tables>
                 <Table Name="Booking">
                   <PkConstraintName Name="PK_Booking" />
