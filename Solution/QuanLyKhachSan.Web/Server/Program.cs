@@ -6,12 +6,16 @@
 //
 #endregion
 
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.WebEncoders;
 using QuanLyKhachSan.Server.Core.Builder;
 using QuanLyKhachSan.Server.Core.Config;
 using SD.LLBLGen.Pro.DQE.SqlServer;
 using SD.LLBLGen.Pro.ORMSupportClasses;
 using System.Diagnostics;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 using Vinahelp.NetCore.Logs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +46,8 @@ try
     RuntimeConfiguration.AddConnectionString(
         "ConnectionStringKhachSan",
         appConfig.KhachSanDb.ConnectionString);
+    RuntimeConfiguration.ConfigureDQE<SQLServerDQEConfiguration>(p => 
+        p.AddCatalogNameOverwrite(appConfig.KhachSanDb.DatabaseKey, appConfig.KhachSanDb.DatabaseValue));
 }
 catch (Exception ex)
 {
@@ -51,9 +57,18 @@ catch (Exception ex)
 // ─── Đăng ký services ──────────────────────────────────────────────────────────
 builder.Services.AddSingleton<IAppBuilder>(appBuilder);
 builder.Services.AddDetection();
+
+// Cấu hình hỗ trợ font Tiếng Việt đầy đủ không bị mã hóa
+builder.Services.Configure<WebEncoderOptions>(options => 
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+
 builder.Services.AddControllersWithViews().AddNewtonsoftJson();
 builder.Services.AddRazorPages();
-builder.Services.AddResponseCompression();
+builder.Services.AddResponseCompression(opts =>
+{
+    opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(
+        new[] { "application/octet-stream" });
+});
 
 var app = builder.Build();
 
