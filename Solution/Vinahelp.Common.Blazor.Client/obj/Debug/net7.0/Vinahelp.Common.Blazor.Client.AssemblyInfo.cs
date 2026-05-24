@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Vinahelp.Common.Blazor.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a31f3d4772feb3c674d4678995acc794fa3bd4ab")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18ee8253b90f4b22aa9d85ec72239cf1873b3e37")]
 [assembly: System.Reflection.AssemblyProductAttribute("Vinahelp.Common.Blazor.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Vinahelp.Common.Blazor.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
