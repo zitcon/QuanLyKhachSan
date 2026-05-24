@@ -4,9 +4,9 @@
 // form or by any means, electronic, mechanical or otherwise, is    
 // prohibited  without the prior written consent of the copyright owner.
 // ===================================================================================
-// Táº¥t cáº£ cÃ¡c quyá»n Ä‘Æ°á»£c báº£o lÆ°u. Cáº¥m sao chÃ©p toÃ n bá»™ hoáº·c má»™t pháº§n báº±ng phÆ°Æ¡ng tiá»‡n
-// Ä‘iá»‡n tá»­, cÆ¡ khÃ­ hoáº·c báº¥t ká»³ hÃ¬nh thá»©c sao chÃ©p nÃ o khÃ¡c mÃ  chÆ°a cÃ³ sá»± cháº¥p nháº­n
-// cá»§a chá»§ sá»Ÿ há»¯u quyá»n tÃ¡c giáº£.
+// Tất cả các quyền được bảo lưu. Cấm sao chép toàn bộ hoặc một phần bằng phương tiện
+// điện tử, cơ khí hoặc bất kỳ hình thức sao chép nào khác mà chưa có sự chấp nhận
+// của chủ sở hữu quyền tác giả.
 //
 #endregion
 
@@ -20,7 +20,7 @@ using QuanLyKhachSan.Core.Data.HelperClasses;
 namespace QuanLyKhachSan.Core.Providers
 {
     /// <summary>
-    /// Provider xá»­ lÃ½ nghiá»‡p vá»¥ liÃªn quan Ä‘áº¿n khÃ¡ch hÃ ng (Customer).
+    /// Provider xử lý nghiệp vụ liên quan đến khách hàng (Customer).
     /// </summary>
     public class CustomerProvider : ProviderBase
     {
@@ -37,14 +37,14 @@ namespace QuanLyKhachSan.Core.Providers
         #region Methods
 
         /// <summary>
-        /// Táº¡o má»™t record thÃ´ng tin khÃ¡ch hÃ ng má»›i.
+        /// Tạo một record thông tin khách hàng mới.
         /// </summary>
-        /// <param name="fullName">Há» vÃ  tÃªn khÃ¡ch hÃ ng</param>
-        /// <param name="phoneNumber">Sá»‘ Ä‘iá»‡n thoáº¡i</param>
+        /// <param name="fullName">Họ và tên khách hàng</param>
+        /// <param name="phoneNumber">Số điện thoại</param>
         /// <param name="email">Email</param>
-        /// <param name="idcard">Sá»‘ CMND/CCCD</param>
-        /// <param name="address">Äá»‹a chá»‰</param>
-        /// <returns>Business object Customer vá»«a Ä‘Æ°á»£c táº¡o, hoáº·c null náº¿u tháº¥t báº¡i</returns>
+        /// <param name="idcard">Số CMND/CCCD</param>
+        /// <param name="address">Địa chỉ</param>
+        /// <returns>Business object Customer vừa được tạo, hoặc null nếu thất bại</returns>
         public Customer CreateCustomer(string fullName, string phoneNumber, string email, string idcard, string address)
         {
             var entity = new CustomerEntity
@@ -65,14 +65,14 @@ namespace QuanLyKhachSan.Core.Providers
         }
 
         /// <summary>
-        /// Láº¥y danh sÃ¡ch khÃ¡ch hÃ ng, cÃ³ há»— trá»£ phÃ¢n trang.
+        /// Lấy danh sách khách hàng, có hỗ trợ phân trang.
         /// </summary>
-        /// <param name="readOnly">Náº¿u true, dÃ¹ng transaction ReadUncommitted Ä‘á»ƒ tá»‘i Æ°u hiá»‡u suáº¥t</param>
-        /// <param name="searchText">Tá»« khoÃ¡ tÃ¬m kiáº¿m (tÃªn hoáº·c sá»‘ Ä‘iá»‡n thoáº¡i). Äá»ƒ trá»‘ng Ä‘á»ƒ láº¥y táº¥t cáº£</param>
-        /// <param name="pageIndex">Sá»‘ trang hiá»‡n táº¡i (báº¯t Ä‘áº§u tá»« 1)</param>
-        /// <param name="pageSize">Sá»‘ báº£n ghi má»—i trang</param>
-        /// <param name="totalRecord">Tá»•ng sá»‘ báº£n ghi (out parameter)</param>
-        /// <returns>CustomerCollection chá»©a danh sÃ¡ch khÃ¡ch hÃ ng theo trang</returns>
+        /// <param name="readOnly">Nếu true, dùng transaction ReadUncommitted để tối ưu hiệu suất</param>
+        /// <param name="searchText">Từ khoá tìm kiếm (tên hoặc số điện thoại). Để trống để lấy tất cả</param>
+        /// <param name="pageIndex">Số trang hiện tại (bắt đầu từ 1)</param>
+        /// <param name="pageSize">Số bản ghi mỗi trang</param>
+        /// <param name="totalRecord">Tổng số bản ghi (out parameter)</param>
+        /// <returns>CustomerCollection chứa danh sách khách hàng theo trang</returns>
         public CustomerCollection Search(bool readOnly, string searchText, int pageIndex, int pageSize, out int totalRecord)
         {
             // Filters
@@ -89,14 +89,14 @@ namespace QuanLyKhachSan.Core.Providers
             var sorter = new SortExpression();
             sorter.Add(CustomerFields.FullName | SortOperator.Ascending);
 
-            // Äáº¿m tá»•ng sá»‘ báº£n ghi
+            // Đếm tổng số bản ghi
             var countCollection = new CustomerCollection();
             totalRecord = countCollection.GetDbCount(filters);
 
-            // Hiá»‡u chá»‰nh pageIndex
+            // Hiệu chỉnh pageIndex
             pageIndex = CorrectPageIndex(totalRecord, pageIndex, pageSize);
 
-            // Láº¥y dá»¯ liá»‡u theo trang
+            // Lấy dữ liệu theo trang
             var collection = new CustomerCollection();
             if (readOnly)
             {

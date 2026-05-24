@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLyKhachSan.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6df6b630f0aab7b6b5f27a43f6cac097970a7f98")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f068bc125b38e5d50838c3d17bc3b078e8190988")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLyKhachSan.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLyKhachSan.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
