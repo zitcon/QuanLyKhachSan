@@ -17,7 +17,7 @@
     <Property Name="AutoAssignSequencesToIntegerPks" Value="true" />
     <Property Name="AutoAssignTypeConverterToFieldMapping" Value="true" />
     <Property Name="AutomaticallyGenerateSourceCodeOnProjectSave" Value="false" />
-    <Property Name="ConnectionStringKeyNamePattern" Value="ConnectionString.{$ProviderName}" />
+    <Property Name="ConnectionStringKeyNamePattern" Value="ConnectionStringKhachSan" />
     <Property Name="DefaultDDLSQLScriptDestinationFolder" Value=".\DDLSQLScripts" />
     <Property Name="DefaultDeleteRuleAction" Value="1" />
     <Property Name="DefaultSourceCodeDestinationFolder" Value=".\Code" />
@@ -90,13 +90,246 @@
     <Property Name="UpdateCustomPropertiesAfterRelationalModelDataSync_v5" Value="false" />
     <Property Name="UseCustomFieldOrderingOnNewElements" Value="false" />
   </Properties>
-  <TypeShortcuts />
+  <TypeShortcuts>
+    <TypeShortcut Shortcut="AccessViewType" Type="Bld.HanhChinh.Types.AccessViewType, Bld.HanhChinh.Types" />
+    <TypeShortcut Shortcut="ActorType" Type="Vinahelp.CmsOnline.Types.ActorType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AddonType" Type="Vinahelp.sPortalDvs.Types.AddonType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="AdsFileType" Type="Vinahelp.CmsOnline.Types.AdsFileType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AdvReleaseProcessType" Type="Vinahelp.CmsOnline.Types.AdvReleaseProcessType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AdvSizeType" Type="Vinahelp.CmsOnline.Types.AdvSizeType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ApiCommandType" Type="Vinahelp.CmsOnline.Types.ApiCommandType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ApiMethodType" Type="Vinahelp.CmsOnline.Types.ApiMethodType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ApiStatus" Type="Vinahelp.CmsOnline.Types.ApiStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AppStatus" Type="Vinahelp.Authentication.Types.AppStatus, Vinahelp.Authentication.Types" />
+    <TypeShortcut Shortcut="AppType" Type="Vinahelp.Authentication.Types.AppType, Vinahelp.Authentication.Types" />
+    <TypeShortcut Shortcut="ArticleCommentStatus" Type="Vinahelp.CmsOnline.Types.ArticleCommentStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ArticlePriorityType" Type="CvBlog.Types.ArticlePriorityType, CvBlog.Types" />
+    <TypeShortcut Shortcut="ArticlePriorityType" Type="Vinahelp.CmsOnline.Types.ArticlePriorityType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ArticleStatus" Type="CvBlog.Types.ArticleStatus, CvBlog.Types" />
+    <TypeShortcut Shortcut="ArticleStatus" Type="GiaPha.Customer.Types.ArticleStatus, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="ArticleStatus" Type="Vinahelp.CmsOnline.Types.ArticleStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AttachmentReferrerType" Type="Vinahelp.CloudZone.Types.AttachmentReferrerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="AttachmentType" Type="Vinahelp.CmsOnline.Types.AttachmentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AttachType" Type="Vinahelp.CmsOnline.Types.AttachType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="AuthFieldType" Type="Vinahelp.Authentication.Types.AuthFieldType, Vinahelp.Authentication.Types" />
+    <TypeShortcut Shortcut="AuthFieldType" Type="Vinahelp.AuthenticationMember.Types.AuthFieldType, Vinahelp.AuthenticationMember.Types" />
+    <TypeShortcut Shortcut="BackupAdvType" Type="Vinahelp.CmsOnline.Types.BackupAdvType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="BaiThiStatus" Type="Vinahelp.CuocThi.Types.BaiThiStatus, Vinahelp.CuocThi.Types" />
+    <TypeShortcut Shortcut="CareTreeType" Type="Vinahelp.NongNghiep.Types.CareTreeType, Vinahelp.NongNghiep.Types" />
+    <TypeShortcut Shortcut="CategoryCommentType" Type="Vinahelp.CmsOnline.Types.CategoryCommentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="CategoryType" Type="Vinahelp.CmsOnline.Types.CategoryType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ClzContactChannelType" Type="Vinahelp.CloudZone.Types.ClzContactChannelType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzCustomerLableType" Type="Vinahelp.CloudZone.Types.ClzCustomerLableType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzCustomerStatus" Type="Vinahelp.CloudZone.Types.ClzCustomerStatus, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzCustomerType" Type="Vinahelp.CloudZone.Types.ClzCustomerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzDocumentStatus" Type="Vinahelp.CloudZone.Types.ClzDocumentStatus, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzDocumentTransferMethodType" Type="Vinahelp.CloudZone.Types.ClzDocumentTransferMethodType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzDocumentType" Type="Vinahelp.CloudZone.Types.ClzDocumentType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzEvaluationSuccessType" Type="Vinahelp.CloudZone.Types.ClzEvaluationSuccessType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzFieldType" Type="Vinahelp.CloudZone.Types.ClzFieldType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzGoodsArisenReferrerType" Type="Vinahelp.CloudZone.Types.ClzGoodsArisenReferrerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ClzGoodsForType" Type="Vinahelp.CloudZone.Types.ClzGoodsForType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="CodeTinType" Type="Vinahelp.CmsOnline.Types.CodeTinType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ColorType" Type="Vinahelp.CmsOnline.Types.ColorType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="CommentType" Type="Vinahelp.CmsOnline.Types.CommentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="CongDoanLevelType" Type="Vinahelp.CuocThi.Types.CongDoanLevelType, Vinahelp.CuocThi.Types" />
+    <TypeShortcut Shortcut="ContractAttachmentType" Type="Vinahelp.CmsOnline.Types.ContractAttachmentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ContractProcessStatus" Type="Vinahelp.CmsOnline.Types.ContractProcessStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ContractStatusType" Type="Vinahelp.CloudZone.Types.ContractStatusType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ContractType" Type="Vinahelp.CmsOnline.Types.ContractType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ConversationAnswerStatus" Type="Vinahelp.CmsOnline.Types.ConversationAnswerStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ConversationQuestionStatus" Type="Vinahelp.CmsOnline.Types.ConversationQuestionStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ConversationStatus" Type="Vinahelp.CmsOnline.Types.ConversationStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="CuocThiStatus" Type="Vinahelp.CuocThi.Types.CuocThiStatus, Vinahelp.CuocThi.Types" />
+    <TypeShortcut Shortcut="CuocThiType" Type="Vinahelp.CuocThi.Types.CuocThiType, Vinahelp.CuocThi.Types" />
+    <TypeShortcut Shortcut="CustomerType" Type="Vinahelp.ShoppingCart.Types.CustomerType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="DepartmenManageType" Type="Vinahelp.CmsOnline.Types.DepartmenManageType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="DepartmentType" Type="Vinahelp.CmsOnline.Types.DepartmentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="DictrictType" Type="Vinahelp.Common.Types.DictrictType, Vinahelp.Common.Types" />
+    <TypeShortcut Shortcut="DiscountType" Type="Vinahelp.CmsOnline.Types.DiscountType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="DisplayType" Type="Vinahelp.CmsOnline.Types.DisplayType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="DocumentEffectiveType" Type="Vinahelp.Tld.Types.DocumentEffectiveType, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="DocumentStatus" Type="Vinahelp.Tld.Types.DocumentStatus, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="DocumentType" Type="Vinahelp.ShoppingCart.Types.DocumentType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="DomainType" Type="Vinahelp.sPortalDvs.Types.DomainType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="DuringTime" Type="Vinahelp.Education.Types.DuringTime, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="EmailProcessStatusType" Type="Vinahelp.CloudZone.Types.EmailProcessStatusType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="EmailStatus" Type="Vinahelp.Education.Types.EmailStatus, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="EmailStatus" Type="Vinahelp.EmailDvs.Types.EmailStatus, Vinahelp.EmailDvs.Types" />
+    <TypeShortcut Shortcut="EmailType" Type="CvBlog.Types.EmailType, CvBlog.Types" />
+    <TypeShortcut Shortcut="EmailType" Type="GiaPha.Customer.Types.EmailType, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="EmailType" Type="Vinahelp.CloudZone.Types.EmailType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="EmailType" Type="Vinahelp.Education.Types.EmailType, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="EventRepeat" Type="GiaPha.Customer.Types.EventRepeat, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="EventStatus" Type="GiaPha.Customer.Types.EventStatus, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="FieldType" Type="CvBlog.Types.FieldType, CvBlog.Types" />
+    <TypeShortcut Shortcut="FieldType" Type="GiaPha.Customer.Types.FieldType, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="FieldType" Type="Vinahelp.CmsOnline.Types.FieldType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="FieldType" Type="Vinahelp.HotelManager.Types.FieldType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="FieldType" Type="Vinahelp.ShoppingCart.Types.FieldType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="FileExtensionType" Type="Vinahelp.CmsOnline.Types.FileExtensionType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="FileType" Type="Vinahelp.CmsTranslate.Types.FileType, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="FileType" Type="Vinahelp.StorageFile.Types.FileType, Vinahelp.StorageFile.Types" />
+    <TypeShortcut Shortcut="FinancialArisenReferrerType" Type="Vinahelp.CloudZone.Types.FinancialArisenReferrerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="FinancialArisenType" Type="Vinahelp.CloudZone.Types.FinancialArisenType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="FinancialTradingCodeType" Type="Vinahelp.CloudZone.Types.FinancialTradingCodeType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="FrontendDisplayType" Type="CvBlog.Types.FrontendDisplayType, CvBlog.Types" />
+    <TypeShortcut Shortcut="GenderType" Type="Vinahelp.CloudZone.Types.GenderType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="GoodsArisenType" Type="Vinahelp.CloudZone.Types.GoodsArisenType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="GoodsTradingCodeType" Type="Vinahelp.CloudZone.Types.GoodsTradingCodeType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="GroupNewsType" Type="CvBlog.Types.GroupNewsType, CvBlog.Types" />
+    <TypeShortcut Shortcut="GroupType" Type="Vinahelp.CmsOnline.Types.GroupType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="GuaranteeType" Type="Vinahelp.ShoppingCart.Types.GuaranteeType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="HcAttachmentReferrerType" Type="Vinahelp.HanhChinh.Types.HcAttachmentReferrerType, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HcCategoryType" Type="Vinahelp.HanhChinh.Types.HcCategoryType, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HcDocumentStatus" Type="Vinahelp.HanhChinh.Types.HcDocumentStatus, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HcDocumentType" Type="Vinahelp.HanhChinh.Types.HcDocumentType, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HcPriorityType" Type="Vinahelp.HanhChinh.Types.HcPriorityType, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HcSecurityType" Type="Vinahelp.HanhChinh.Types.HcSecurityType, Vinahelp.HanhChinh.Types" />
+    <TypeShortcut Shortcut="HelpType" Type="Vinahelp.CmsOnline.Types.HelpType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="HistoryReferenceType" Type="Vinahelp.CmsTranslate.Types.HistoryReferenceType, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="HistoryReferrenceType" Type="Vinahelp.CloudZone.Types.HistoryReferrenceType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="HostingType" Type="Vinahelp.sPortalDvs.Types.HostingType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="IduTokenType" Type="Vinahelp.Education.Types.IduTokenType, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="InvoiceStatus" Type="Vinahelp.HotelManager.Types.InvoiceStatus, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="KeywordStatus" Type="Vinahelp.CmsOnline.Types.KeywordStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="LanguageType" Type="Vinahelp.CmsTranslate.Types.LanguageType, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="LayoutType" Type="Vinahelp.CmsOnline.Types.LayoutType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ListNewsType" Type="Vinahelp.CmsOnline.Types.ListNewsType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="LogReferrerType" Type="CvBlog.Types.LogReferrerType, CvBlog.Types" />
+    <TypeShortcut Shortcut="LogReferrerType" Type="GiaPha.Customer.Types.LogReferrerType, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="MailRefrerrerType" Type="Vinahelp.CloudZone.Types.MailRefrerrerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="MemberType" Type="Vinahelp.CmsOnline.Types.MemberType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="MenuPortalType" Type="Vinahelp.CmsOnline.Types.MenuPortalType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="MenuType" Type="Vinahelp.ShoppingCart.Types.MenuType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="MethodCountPriceType" Type="Vinahelp.HotelManager.Types.MethodCountPriceType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="NarrativeDetailStatus" Type="Vinahelp.CmsOnline.Types.NarrativeDetailStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="NarrativePermissionType" Type="Vinahelp.CmsOnline.Types.NarrativePermissionType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="NarrativeStatus" Type="Vinahelp.CmsOnline.Types.NarrativeStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="NavigateType" Type="Vinahelp.CmsOnline.Types.NavigateType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="NewsDesignType" Type="Vinahelp.CmsOnline.Types.NewsDesignType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="NotificationStatus" Type="Bld.HanhChinh.Types.NotificationStatus, Bld.HanhChinh.Types" />
+    <TypeShortcut Shortcut="NotificationType" Type="Bld.HanhChinh.Types.NotificationType, Bld.HanhChinh.Types" />
+    <TypeShortcut Shortcut="OldOnlineArticleType" Type="Vinahelp.CmsOnline.Types.OldOnlineArticleType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="OpinionSendToType" Type="Vinahelp.Tld.Types.OpinionSendToType, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="OpinionStatus" Type="Vinahelp.Tld.Types.OpinionStatus, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="OrderStatus" Type="Vinahelp.ShoppingCart.Types.OrderStatus, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="OrderStatusType" Type="Vinahelp.CloudZone.Types.OrderStatusType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PageManageType" Type="Vinahelp.CmsOnline.Types.PageManageType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PaymentDepartmentType" Type="Vinahelp.CmsOnline.Types.PaymentDepartmentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PaymentReferrerType" Type="Vinahelp.CloudZone.Types.PaymentReferrerType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PaymentType" Type="Vinahelp.CmsOnline.Types.PaymentType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PayStatus" Type="Vinahelp.CloudZone.Types.PayStatus, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PermissionConsumerType" Type="Vinahelp.HotelManager.Types.PermissionConsumerType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="PermissionConsumerType" Type="Vinahelp.ShoppingCart.Types.PermissionConsumerType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="PermissionOperatorType" Type="Vinahelp.HotelManager.Types.PermissionOperatorType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="PermissionOperatorType" Type="Vinahelp.ShoppingCart.Types.PermissionOperatorType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="PermissionType" Type="Vinahelp.CmsOnline.Types.PermissionType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PermissionType" Type="Vinahelp.MasterAdmin.Types.PermissionType, Vinahelp.MasterAdmin.Types" />
+    <TypeShortcut Shortcut="PermissionType" Type="Vinahelp.NongNghiep.Types.PermissionType, Vinahelp.NongNghiep.Types" />
+    <TypeShortcut Shortcut="PlanStatus" Type="Vinahelp.NongNghiep.Types.PlanStatus, Vinahelp.NongNghiep.Types" />
+    <TypeShortcut Shortcut="PlanUnitType" Type="Vinahelp.NongNghiep.Types.PlanUnitType, Vinahelp.NongNghiep.Types" />
+    <TypeShortcut Shortcut="PortalPaymentCycleType" Type="Vinahelp.CloudZone.Types.PortalPaymentCycleType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PortalProcessStatus" Type="Vinahelp.CloudZone.Types.PortalProcessStatus, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PortalProductType" Type="Vinahelp.CloudZone.Types.PortalProductType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PortalUserType" Type="Vinahelp.CloudZone.Types.PortalUserType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="PositionType" Type="Vinahelp.CmsOnline.Types.PositionType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PrintType" Type="Vinahelp.CmsOnline.Types.PrintType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="PriorityTaskType" Type="Vinahelp.CloudZone.Types.PriorityTaskType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="ProvinceType" Type="Vinahelp.Common.Types.ProvinceType, Vinahelp.Common.Types" />
+    <TypeShortcut Shortcut="ProxyType" Type="Vinahelp.sPortalDvs.Types.ProxyType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="PtlArticleDisplayType" Type="Vinahelp.XeDich.Portal.Types.PtlArticleDisplayType, Vinahelp.XeDich.Portal.Types" />
+    <TypeShortcut Shortcut="PtlArticleStatus" Type="Vinahelp.XeDich.Portal.Types.PtlArticleStatus, Vinahelp.XeDich.Portal.Types" />
+    <TypeShortcut Shortcut="PtlFieldType" Type="Vinahelp.XeDich.Portal.Types.PtlFieldType, Vinahelp.XeDich.Portal.Types" />
+    <TypeShortcut Shortcut="PublishPrintStatus" Type="Vinahelp.CmsOnline.Types.PublishPrintStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="QuestionStatus" Type="Vinahelp.Education.Types.QuestionStatus, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="QueueProcessStatus" Type="Vinahelp.CmsOnline.Types.QueueProcessStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="QueueProcessType" Type="Vinahelp.CmsOnline.Types.QueueProcessType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ReferrerType" Type="Bld.HanhChinh.Types.ReferrerType, Bld.HanhChinh.Types" />
+    <TypeShortcut Shortcut="ReferrerType" Type="Vinahelp.CmsOnline.Types.ReferrerType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="ReferrerType" Type="Vinahelp.Tld.Types.ReferrerType, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="RegisterStatus" Type="Vinahelp.HotelManager.Types.RegisterStatus, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="RegisterTopicStatus" Type="Vinahelp.CmsOnline.Types.RegisterTopicStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="RelatedProductType" Type="Vinahelp.ShoppingCart.Types.RelatedProductType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="RoleType" Type="Vinahelp.CmsOnline.Types.RoleType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="RoleType" Type="Vinahelp.NongNghiep.Types.RoleType, Vinahelp.NongNghiep.Types" />
+    <TypeShortcut Shortcut="RoomRentStatus" Type="Vinahelp.HotelManager.Types.RoomRentStatus, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="RoomStatus" Type="Vinahelp.HotelManager.Types.RoomStatus, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="RouteRewriteType" Type="Vinahelp.CmsOnline.Types.RouteRewriteType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="RuleChainingBehavior" Type="System.Workflow.Activities.Rules.RuleChainingBehavior" />
+    <TypeShortcut Shortcut="ScheduleStatus" Type="Bld.HanhChinh.Types.ScheduleStatus, Bld.HanhChinh.Types" />
+    <TypeShortcut Shortcut="ServerType" Type="Vinahelp.sPortalDvs.Types.ServerType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="ServiceStatus" Type="Vinahelp.sPortalDvs.Types.ServiceStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="ServiceType" Type="Vinahelp.sPortalDvs.Types.ServiceType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SexiualType" Type="GiaPha.Customer.Types.SexiualType, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="SexType" Type="Vinahelp.HotelManager.Types.SexType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="SiteType" Type="Vinahelp.CmsOnline.Types.SiteType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="SiteType" Type="Vinahelp.HotelManager.Types.SiteType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="SiteType" Type="Vinahelp.ShoppingCart.Types.SiteType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="SocialNetworkType" Type="Vinahelp.CmsOnline.Types.SocialNetworkType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="SocialSharedStatus" Type="Vinahelp.CmsOnline.Types.SocialSharedStatus, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="SpApplyForType" Type="Vinahelp.sPortalDvs.Types.SpApplyForType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpAudienceType" Type="Vinahelp.sPortalDvs.Types.SpAudienceType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpEmailAgencyType" Type="Vinahelp.sPortalDvs.Types.SpEmailAgencyType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpEmailStatus" Type="Vinahelp.sPortalDvs.Types.SpEmailStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpEmailTtdhType" Type="Vinahelp.sPortalDvs.Types.SpEmailTtdhType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpExtInvoiceStatus" Type="Vinahelp.sPortalDvs.Types.SpExtInvoiceStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpExtInvoiceType" Type="Vinahelp.sPortalDvs.Types.SpExtInvoiceType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpFinancialArisenType" Type="Vinahelp.sPortalDvs.Types.SpFinancialArisenType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpFinancialTradingCodeType" Type="Vinahelp.sPortalDvs.Types.SpFinancialTradingCodeType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpLogActionType" Type="Vinahelp.sPortalDvs.Types.SpLogActionType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpMailTemplateType" Type="Vinahelp.sPortalDvs.Types.SpMailTemplateType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpNotifyStatus" Type="Vinahelp.sPortalDvs.Types.SpNotifyStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpOrderStatus" Type="Vinahelp.sPortalDvs.Types.SpOrderStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpOrderType" Type="Vinahelp.sPortalDvs.Types.SpOrderType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpPaymentCycleType" Type="Vinahelp.sPortalDvs.Types.SpPaymentCycleType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpProtocolProxyType" Type="Vinahelp.sPortalDvs.Types.SpProtocolProxyType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpShoppingCartStatus" Type="Vinahelp.sPortalDvs.Types.SpShoppingCartStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpStatusProcess" Type="Vinahelp.sPortalDvs.Types.SpStatusProcess, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpSystemType" Type="Vinahelp.sPortalDvs.Types.SpSystemType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpTemplateTtdhType" Type="Vinahelp.sPortalDvs.Types.SpTemplateTtdhType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpTokenType" Type="Vinahelp.sPortalDvs.Types.SpTokenType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpTrackingLogType" Type="Vinahelp.sPortalDvs.Types.SpTrackingLogType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpTradingPlacementType" Type="Vinahelp.sPortalDvs.Types.SpTradingPlacementType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpTransactionStatus" Type="Vinahelp.sPortalDvs.Types.SpTransactionStatus, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpVoucherBenefitType" Type="Vinahelp.sPortalDvs.Types.SpVoucherBenefitType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpVoucherTargetType" Type="Vinahelp.sPortalDvs.Types.SpVoucherTargetType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="SpVoucherType" Type="Vinahelp.sPortalDvs.Types.SpVoucherType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="StatisticType" Type="Vinahelp.ToaSoan.ThongKe.Types.StatisticType, Vinahelp.ToaSoan.ThongKe.Types" />
+    <TypeShortcut Shortcut="StudentContestStatus" Type="Vinahelp.Education.Types.StudentContestStatus, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="StudentStatus" Type="Vinahelp.Education.Types.StudentStatus, Vinahelp.Education.Types" />
+    <TypeShortcut Shortcut="TagType" Type="Vinahelp.CmsOnline.Types.TagType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="TaskLableType" Type="Vinahelp.CloudZone.Types.TaskLableType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="TaxType" Type="Vinahelp.CmsOnline.Types.TaxType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="TemplateType" Type="Vinahelp.ShoppingCart.Types.TemplateType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="TokenType" Type="Vinahelp.Authentication.Types.TokenType, Vinahelp.Authentication.Types" />
+    <TypeShortcut Shortcut="TokenType" Type="Vinahelp.AuthenticationMember.Types.TokenType, Vinahelp.AuthenticationMember.Types" />
+    <TypeShortcut Shortcut="TokenType" Type="Vinahelp.CmsOnline.Types.TokenType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="TokenType" Type="Vinahelp.Tld.Types.TokenType, Vinahelp.Tld.Types" />
+    <TypeShortcut Shortcut="TradingCodeType" Type="Vinahelp.CloudZone.Types.TradingCodeType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="TradingPlacementType" Type="Vinahelp.CloudZone.Types.TradingPlacementType, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="TransactionInOutType" Type="Vinahelp.sPortalDvs.Types.TransactionInOutType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="TransactionStatus" Type="Common.Types.TransactionStatus, Common.Types" />
+    <TypeShortcut Shortcut="TransactionType" Type="Vinahelp.sPortalDvs.Types.TransactionType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="TranslateStatus" Type="Vinahelp.CmsTranslate.Types.TranslateStatus, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="TranslateType" Type="Vinahelp.CmsTranslate.Types.TranslateType, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="UserPermissionType" Type="GiaPha.Customer.Types.UserPermissionType, GiaPha.Customer.Types" />
+    <TypeShortcut Shortcut="UserType" Type="Vinahelp.CmsOnline.Types.UserType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="UserType" Type="Vinahelp.HotelManager.Types.UserType, Vinahelp.HotelManager.Types" />
+    <TypeShortcut Shortcut="UserType" Type="Vinahelp.ShoppingCart.Types.UserType, Vinahelp.ShoppingCart.Types" />
+    <TypeShortcut Shortcut="VideoSubtitleStatus" Type="Vinahelp.CmsTranslate.Types.VideoSubtitleStatus, Vinahelp.CmsTranslate.Types" />
+    <TypeShortcut Shortcut="WardType" Type="Vinahelp.Common.Types.WardType, Vinahelp.Common.Types" />
+    <TypeShortcut Shortcut="WebSiteType" Type="Vinahelp.sPortalDvs.Types.WebSiteType, Vinahelp.sPortalDvs.Types" />
+    <TypeShortcut Shortcut="WordType" Type="Vinahelp.CmsOnline.Types.WordType, Vinahelp.CmsOnline.Types" />
+    <TypeShortcut Shortcut="WorkTaskStatus" Type="Vinahelp.CloudZone.Types.WorkTaskStatus, Vinahelp.CloudZone.Types" />
+    <TypeShortcut Shortcut="WorkTaskType" Type="Vinahelp.CloudZone.Types.WorkTaskType, Vinahelp.CloudZone.Types" />
+  </TypeShortcuts>
   <IgnoredWarnings />
   <SavedSearchQueries />
   <CodeGenerationCyclePreferences>
     <OutputType Value="3">
       <LastUsedPreferences>
-        <DestinationRootFolder Value="..\Solution\Core\Data\Generated" />
+        <DestinationRootFolder Value="..\Solution\QuanLyKhachSan.Core\Data\Generated" />
         <FrameworkName Value="LLBLGen Pro Runtime Framework" />
         <LanguageName Value="C#" />
         <PlatformName Value=".NET 7" />
@@ -202,9 +435,9 @@
         <Sequence Name="@@IDENTITY" />
       </SystemSequences>
       <Catalogs>
-        <Catalog Name="QuanLyKhachSanChange" SyncSource="2">
+        <Catalog Name="QuanLyKhachSanChange">
           <Schemas>
-            <Schema Name="dbo" SyncSource="2" LastSyncWithDatabase="2026-05-10T08:24:51.2332801Z">
+            <Schema Name="dbo" SyncSource="2" LastSyncWithDatabase="2026-05-24T03:38:09.9680923Z">
               <Tables>
                 <Table Name="Booking">
                   <PkConstraintName Name="PK_Booking" />

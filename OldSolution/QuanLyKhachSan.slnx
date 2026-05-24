@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/QuanLyKhacSan.Web/">
+    <Project Path="QuanLyKhachSan.Web/Client/QuanLyKhachSan.Client.csproj" />
+    <Project Path="QuanLyKhachSan.Web/Server/QuanLyKhachSan.Server.csproj" />
+    <Project Path="QuanLyKhachSan.Web/Shared/QuanLyKhachSan.Shared.csproj" />
+  </Folder>
+  <Project Path="QuanLyKhachSan.Core/QuanLyKhachSan.Core.csproj" />
+</Solution>

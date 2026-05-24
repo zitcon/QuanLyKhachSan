@@ -1,0 +1,144 @@
+@page "/dat-phong"
+
+<PageTitle>Khách Đang Lưu Trú — Quản Lý Khách Sạn</PageTitle>
+
+<div class="page-dat-phong">
+    <div class="page-title-bar">
+        <div class="title-left">
+            <h1>Khách Đang Lưu Trú</h1>
+            <p>Danh sách khách đang đặt phòng và thông tin phòng tương ứng</p>
+        </div>
+        <div class="breadcrumb">Trang chủ / Khách Đang Lưu Trú</div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(_errorMsg))
+    {
+        <div class="alert-error">⚠️ @_errorMsg</div>
+    }
+
+    <!-- Nút đặt phòng mới -->
+    <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+        <button class="btn-success" @onclick="MoFormDat">+ Đặt Phòng Mới</button>
+    </div>
+
+    <!-- Form đặt phòng mới -->
+    @if (_showFormDat)
+    {
+        <div class="card" style="border:2px solid #3b82f6;">
+            <h3>📋 Form Đặt Phòng</h3>
+            @if (!string.IsNullOrEmpty(_formDatError))
+            {
+                <div class="alert-error">⚠️ @_formDatError</div>
+            }
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>ID Khách hàng <span style="color:red">*</span></label>
+                    <input type="number" @bind="_formDat.CustomerId" placeholder="Nhập ID khách hàng" />
+                </div>
+                <div class="form-group">
+                    <label>Phòng <span style="color:red">*</span></label>
+                    <select @bind="_formDat.RoomId">
+                        <option value="0">-- Chọn phòng --</option>
+                        @foreach (var p in _danhSachPhong)
+                        {
+                            <option value="@p.RoomId">@p.Name (@p.Price.ToString("N0") ₫/ngày)</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ngày nhận phòng <span style="color:red">*</span></label>
+                    <input type="date" @bind="_formDat.CheckInDate" />
+                </div>
+                <div class="form-group">
+                    <label>Ngày trả phòng <span style="color:red">*</span></label>
+                    <input type="date" @bind="_formDat.CheckOutDate" />
+                </div>
+            </div>
+            <div class="modal-footer" style="padding:0; margin-top:16px;">
+                <button class="btn-light" @onclick="DongFormDat">Hủy</button>
+                <button class="btn-success" @onclick="SubmitDatPhong">✅ Xác nhận đặt phòng</button>
+            </div>
+        </div>
+    }
+
+    <!-- Tìm kiếm -->
+    <div class="card">
+        <h3>🔍 Tìm Kiếm</h3>
+        <div class="search-form">
+            <div class="form-group">
+                <label>Tên khách hàng</label>
+                <input type="text" @bind="_searchKhach" placeholder="Nhập tên khách..." />
+            </div>
+            <div class="form-group">
+                <label>Tên phòng</label>
+                <input type="text" @bind="_searchPhong" placeholder="VD: Phòng 101..." />
+            </div>
+            <div class="form-group">
+                <label>Ngày nhận phòng</label>
+                <input type="date" @bind="_searchNgayNhan" />
+            </div>
+            <button class="btn-primary" @onclick="TimKiem">🔍 Tìm kiếm</button>
+            <button class="btn-light" @onclick="LamMoi">↻ Làm mới</button>
+        </div>
+    </div>
+
+    <!-- Danh sách đặt phòng -->
+    <div class="card">
+        <div class="table-header">
+            <h3>Danh Sách Lưu Trú</h3>
+            <span style="font-size:13px; color:#64748b;">Tổng: <b>@_danhSach.Count</b> bản ghi</span>
+        </div>
+
+        @if (_isLoading)
+        {
+            <div class="loading-indicator">⏳ Đang tải dữ liệu...</div>
+        }
+        else if (!_danhSach.Any())
+        {
+            <p style="text-align:center; color:#94a3b8; padding:30px 0;">Không có dữ liệu lưu trú.</p>
+        }
+        else
+        {
+            <div class="booking-cards">
+                @foreach (var dp in _danhSach)
+                {
+                    <div class="booking-card">
+                        <div class="booking-room-badge">🛏️</div>
+
+                        <div class="booking-info">
+                            <div class="booking-guest">👤 @dp.CustomerName</div>
+                            <div class="booking-meta">
+                                <span>🏠 <b>@dp.RoomName</b></span>
+                                <span>📞 @dp.CustomerPhone</span>
+                                <span>💰 @dp.RoomPrice.ToString("N0") ₫/ngày</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-dates">
+                            <div class="check-in">
+                                🟢 Nhận phòng: <strong>@dp.CheckInDate.ToString("dd/MM/yyyy")</strong>
+                            </div>
+                            <div class="check-out">
+                                🔴 Trả phòng: <strong>@dp.CheckOutDate.ToString("dd/MM/yyyy")</strong>
+                            </div>
+                            @{
+                                var soNgay = (dp.CheckOutDate - dp.CheckInDate).Days;
+                            }
+                            <div class="nights">⏱️ @soNgay ngày</div>
+                        </div>
+
+                        <div class="booking-badge-col">
+                            <div style="font-weight:600; font-size:13px; color:#64748b;">
+                                ID: #@dp.BookingId
+                            </div>
+                            <div style="margin-top:8px; display:flex; gap:6px;">
+                                <button class="btn-warning btn-sm" @onclick="() => GopPhong(dp)" title="Gộp phòng">🔀 Gộp</button>
+                                <button class="btn-info btn-sm" @onclick="() => TachPhong(dp)" title="Tách phòng">✂️ Tách</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

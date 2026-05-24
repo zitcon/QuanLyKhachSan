@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Data\Generated\App.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\Generated\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SD.LLBLGen.Pro.DQE.SqlServer" Version="5.11.6" />
+<<<<<<<< HEAD:Solution/QuanLyKhachSan.Core/QuanLyKhachSan.Core.csproj
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Thay NuGet Vinahelp bằng ProjectReference từ source GCS -->
+    <ProjectReference Include="..\Vinahelp.Common\Vinahelp.Common.csproj" />
+    <ProjectReference Include="..\Vinahelp.NetCore.Logs\Vinahelp.NetCore.Logs.csproj" />
+========
+    <PackageReference Include="Vinahelp.Common" Version="1.0.2" />
+    <PackageReference Include="Vinahelp.NetCore.Logs" Version="1.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="7.0.0" />
+>>>>>>>> vnanbinh/dev/UI:OldSolution/QuanLyKhachSan.Core/QuanLyKhachSan.Core.csproj
+  </ItemGroup>
+
+</Project>

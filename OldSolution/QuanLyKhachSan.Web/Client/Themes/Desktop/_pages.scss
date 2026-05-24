@@ -1,0 +1,356 @@
+// =============================================
+// _pages.scss — Style riêng cho từng trang
+// Index (Home), KhachHang, Phong, DatPhong
+// =============================================
+
+
+// =============================================
+// TRANG CHỦ — Home page shortcuts
+// =============================================
+.home-page {
+    .welcome-banner {
+        background: linear-gradient(135deg, #0a2240 0%, #0066cc 100%);
+        color: #fff;
+        border-radius: 12px;
+        padding: 28px 30px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 16px rgba(0, 102, 204, 0.2);
+
+        .welcome-text {
+            h2 {
+                margin: 0 0 6px;
+                font-size: 22px;
+                font-weight: 700;
+            }
+
+            p {
+                margin: 0;
+                opacity: 0.85;
+                font-size: 14px;
+            }
+        }
+
+        .welcome-icon {
+            font-size: 56px;
+            opacity: 0.6;
+        }
+    }
+
+    .shortcuts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 18px;
+    }
+
+    .shortcut-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 28px 20px;
+        text-align: center;
+        cursor: pointer;
+        text-decoration: none;
+        color: #1e293b;
+        border: 2px solid #e2e8f0;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+        .shortcut-icon {
+            font-size: 44px;
+            line-height: 1;
+        }
+
+        .shortcut-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .shortcut-desc {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        &:hover {
+            border-color: #0066cc;
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.15);
+            transform: translateY(-3px);
+        }
+
+        &.shortcut-blue {
+            &:hover .shortcut-icon {
+                filter: drop-shadow(0 0 6px rgba(0, 102, 204, 0.5));
+            }
+        }
+    }
+
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 24px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .stat-icon {
+            font-size: 36px;
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            &.icon-blue   { background: #dbeafe; }
+            &.icon-green  { background: #dcfce7; }
+            &.icon-orange { background: #fed7aa; }
+        }
+
+        .stat-info {
+            .stat-value {
+                font-size: 24px;
+                font-weight: 700;
+                color: #0f172a;
+                line-height: 1;
+            }
+
+            .stat-label {
+                font-size: 13px;
+                color: #64748b;
+                margin-top: 4px;
+            }
+        }
+    }
+}
+
+
+// =============================================
+// TRANG KHÁCH HÀNG
+// =============================================
+.page-khach-hang {
+    animation: fadeIn 0.3s ease;
+
+    .search-form {
+        grid-template-columns: 1fr 1fr 1fr auto auto;
+    }
+}
+
+
+// =============================================
+// TRANG PHÒNG
+// =============================================
+.page-phong {
+    animation: fadeIn 0.3s ease;
+
+    .rooms-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .room-card {
+        display: flex;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+
+        &:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .room-info {
+            flex: 1;
+            padding: 16px 18px;
+
+            .room-name {
+                font-size: 16px;
+                font-weight: 600;
+                color: #0f172a;
+                margin: 0 0 6px;
+            }
+
+            .room-meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                font-size: 13px;
+                color: #64748b;
+                margin-bottom: 10px;
+
+                span {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                }
+            }
+
+            .room-desc {
+                font-size: 13px;
+                color: #94a3b8;
+                margin: 0;
+            }
+        }
+
+        .room-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 18px;
+            border-left: 1px dashed #e2e8f0;
+            min-width: 130px;
+            background: #fcfcfe;
+        }
+
+        .room-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .room-status {
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+    }
+}
+
+
+// =============================================
+// TRANG ĐẶT PHÒNG (DAT PHONG)
+// =============================================
+.page-dat-phong {
+    animation: fadeIn 0.3s ease;
+
+    .booking-status-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+
+        .status-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.15s;
+
+            &.active {
+                border-color: #0066cc;
+            }
+
+            &.chip-all       { background: #f1f5f9; color: #475569; }
+            &.chip-checked-in { background: #dcfce7; color: #16a34a; }
+            &.chip-reserved   { background: #dbeafe; color: #2563eb; }
+        }
+    }
+
+    .booking-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .booking-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        transition: box-shadow 0.2s;
+
+        &:hover {
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .booking-room-badge {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0a2240, #0066cc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .booking-info {
+            flex: 1;
+            min-width: 0;
+
+            .booking-guest {
+                font-weight: 600;
+                font-size: 15px;
+                color: #0f172a;
+                margin-bottom: 4px;
+            }
+
+            .booking-meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                font-size: 13px;
+                color: #64748b;
+
+                span {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                }
+            }
+        }
+
+        .booking-dates {
+            text-align: right;
+            flex-shrink: 0;
+
+            .check-in, .check-out {
+                font-size: 13px;
+                color: #64748b;
+                margin-bottom: 2px;
+
+                strong {
+                    color: #334155;
+                }
+            }
+
+            .nights {
+                font-size: 12px;
+                color: #94a3b8;
+                margin-top: 4px;
+            }
+        }
+
+        .booking-badge-col {
+            flex-shrink: 0;
+        }
+    }
+}

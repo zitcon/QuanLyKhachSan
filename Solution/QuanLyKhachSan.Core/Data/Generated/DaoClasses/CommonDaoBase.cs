@@ -18,7 +18,7 @@ namespace QuanLyKhachSan.Core.Data.DaoClasses
 	{
 		/// <summary>The connection string to use in the SelfServicing code. This is a global setting and is automatically set with the value read from the config file.</summary>
 		public static string ActualConnectionString = string.Empty;
-		private const string connectionKeyString = "ConnectionString.SQL Server (SqlClient)";
+		private const string connectionKeyString = "ConnectionStringKhachSan";
 		
 		/// <summary>CTor</summary>
 		/// <remarks>CTor to use for non-entity specific dao usage</remarks>
