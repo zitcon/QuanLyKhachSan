@@ -5,11 +5,12 @@
     <Project Path="QuanLyKhachSan.Web/Shared/QuanLyKhachSan.Shared.csproj" />
   </Folder>
   <Folder Name="/Vinahelp.Common/">
-    <Project Path="Vinahelp.Common/Vinahelp.Common.csproj" />
-    <Project Path="Vinahelp.Common.Shared/Vinahelp.Common.Shared.csproj" />
     <Project Path="Vinahelp.Common.Blazor.Client/Vinahelp.Common.Blazor.Client.csproj" />
+    <Project Path="Vinahelp.Common.Shared/Vinahelp.Common.Shared.csproj" />
+    <Project Path="Vinahelp.Common/Vinahelp.Common.csproj" />
     <Project Path="Vinahelp.NetCore.Logs/Vinahelp.NetCore.Logs.csproj" />
   </Folder>
   <Project Path="QuanLyKhachSan.Core/QuanLyKhachSan.Core.csproj" />
+  <Project Path="QuanLyKhachSan.Desktop/QuanLyKhachSan.Desktop.csproj" Id="8bbba2ce-450d-4067-ae93-e60d2d9c64f4" />
   <Project Path="QuanLyKhachSan.Types/QuanLyKhachSan.Types.csproj" />
 </Solution>
